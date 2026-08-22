@@ -416,14 +416,16 @@ export default function WebsiteDevelopmentPage() {
         {/* 002 / 7 SUB-DISCIPLINES SHOWCASE */}
         <section id="disciplines" className="about-section section-grid">
           <div className="mono section-index">002 / SUB-DISCIPLINES</div>
-          <div className="about-content">
-            <h2>7 Website Development<br />&amp; Management <em>Disciplines.</em></h2>
-            <div className="about-intro-text">
-              <p>Select any discipline below to view target use cases, common layouts, key integrations, and recommended technology stacks.</p>
+          <div className="spec-content space-y-6">
+            <div>
+              <h2>7 Website Development<br />&amp; Management <em>Disciplines.</em></h2>
+              <p className="text-sm text-[var(--muted)] max-w-3xl mt-2">
+                Select any discipline below to view target use cases, common layouts, key integrations, and recommended technology stacks.
+              </p>
             </div>
 
-            {/* Sub-discipline Pill Selector */}
-            <div className="flex flex-wrap gap-2 my-6 pb-4 border-b border-[var(--line)]">
+            {/* Sub-discipline Pill Selector - Full Width */}
+            <div className="flex flex-wrap gap-2 py-3 border-b border-[var(--line)] border-t">
               {serviceItems.map((item) => (
                 <button
                   key={item.id}
@@ -444,14 +446,14 @@ export default function WebsiteDevelopmentPage() {
               ))}
             </div>
 
-            {/* Selected Discipline Inspector Card */}
+            {/* Selected Discipline Inspector Card - Full Width */}
             <div className="bg-[var(--surface-2)] border border-[var(--line)] rounded-md p-6 md:p-8 space-y-6">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[var(--line)] pb-4">
                 <div>
                   <span className="mono text-[10px] text-[var(--acid)] font-bold block mb-1">
                     // DISCIPLINE {selectedService.no} OF 07 — {selectedService.tagline.toUpperCase()}
                   </span>
-                  <h3 className="text-2xl font-sans font-medium text-[var(--ink)]">
+                  <h3 className="text-2xl md:text-3xl font-sans font-medium text-[var(--ink)]">
                     {selectedService.name}
                   </h3>
                 </div>
@@ -460,7 +462,7 @@ export default function WebsiteDevelopmentPage() {
                 </a>
               </div>
 
-              <p className="text-sm text-[var(--muted)] leading-relaxed">
+              <p className="text-sm md:text-base text-[var(--muted)] leading-relaxed max-w-4xl">
                 {selectedService.description}
               </p>
 
@@ -475,7 +477,7 @@ export default function WebsiteDevelopmentPage() {
                 </div>
                 <div>
                   <h4 className="mono text-xs text-[var(--ink)] font-bold mb-2">// KEY FEATURES</h4>
-                  <ul className="space-y-1">
+                  <ul className="space-y-1.5">
                     {selectedService.features.map((feat) => (
                       <li key={feat} className="text-xs text-[var(--muted)] flex items-start gap-1.5">
                         <Check size={12} className="text-[var(--acid)] shrink-0 mt-0.5" />
@@ -489,7 +491,7 @@ export default function WebsiteDevelopmentPage() {
               <div className="pt-4 border-t border-[var(--line)] flex flex-wrap items-center gap-2">
                 <span className="mono text-[10px] text-[var(--muted)] uppercase">RECOMMENDED STACK:</span>
                 {selectedService.techStack.map((tech) => (
-                  <span key={tech} className="mono text-[10px] px-2 py-0.5 bg-[var(--surface)] border border-[var(--line)] rounded-xs text-[var(--ink)]">
+                  <span key={tech} className="mono text-[10px] px-2.5 py-1 bg-[var(--surface)] border border-[var(--line)] rounded-xs text-[var(--ink)] font-medium">
                     {tech}
                   </span>
                 ))}
@@ -501,9 +503,9 @@ export default function WebsiteDevelopmentPage() {
         {/* 003 / ALL 7 DISCIPLINES EXPANDABLE MATRIX */}
         <section className="about-section section-grid">
           <div className="mono section-index">003 / MATRIX</div>
-          <div className="about-content">
+          <div className="spec-content space-y-4">
             <h2>All 7 Development<br />&amp; Management <em>Disciplines.</em></h2>
-            <div className="space-y-4 mt-6">
+            <div className="space-y-3 mt-6">
               {serviceItems.map((item) => {
                 const isExpanded = !!expandedItems[item.id];
                 return (
@@ -561,25 +563,25 @@ export default function WebsiteDevelopmentPage() {
         {/* 004 / 5-STEP STANDARD DEV PIPELINE */}
         <section className="about-section section-grid">
           <div className="mono section-index">004 / PIPELINE</div>
-          <div className="about-content">
+          <div className="spec-content">
             <h2>5-Step Web Engineering<br /><em>Pipeline.</em></h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mt-6">
-              {[
-                ["01", "BLUEPRINTING", "Business goals, sitemap architecture, content requirements, and platform selection."],
-                ["02", "CALIBRATION", "Responsive UI layouts, Swiss typography hierarchy, and component specs."],
-                ["03", "ENGINEERING", "Clean frontend & backend development using modern frameworks and standards."],
-                ["04", "SPEED & SEO", "Lighthouse optimization, asset compression, 301 redirects, and testing."],
-                ["05", "DEPLOYMENT", "Domain DNS mapping, SSL installation, edge caching setup, and maintenance."],
-              ].map(([num, title, desc]) => (
-                <div key={num} className="bg-[var(--surface)] border border-[var(--line)] p-4 rounded-xs flex flex-col justify-between">
-                  <div>
-                    <span className="mono text-xs text-[var(--acid)] font-bold block mb-2">{num}</span>
-                    <h4 className="font-mono text-xs font-bold text-[var(--ink)] mb-1">{title}</h4>
-                    <p className="text-xs text-[var(--muted)] leading-relaxed">{desc}</p>
-                  </div>
+          </div>
+          <div className="spec-pipeline-grid">
+            {[
+              ["01", "BLUEPRINTING", "Business goals, sitemap architecture, content requirements, and platform selection."],
+              ["02", "CALIBRATION", "Responsive UI layouts, Swiss typography hierarchy, and component specs."],
+              ["03", "ENGINEERING", "Clean frontend & backend development using modern frameworks and standards."],
+              ["04", "SPEED & SEO", "Lighthouse optimization, asset compression, 301 redirects, and testing."],
+              ["05", "DEPLOYMENT", "Domain DNS mapping, SSL installation, edge caching setup, and maintenance."],
+            ].map(([num, title, desc]) => (
+              <div key={num} className="bg-[var(--surface)] border border-[var(--line)] p-5 rounded-xs flex flex-col justify-between hover:border-[var(--acid)] transition-all">
+                <div>
+                  <span className="mono text-xs text-[var(--acid)] font-bold block mb-2">{num}</span>
+                  <h4 className="font-mono text-xs font-bold text-[var(--ink)] mb-1">{title}</h4>
+                  <p className="text-xs text-[var(--muted)] leading-relaxed">{desc}</p>
                 </div>
-              ))}
-            </div>
+              </div>
+            ))}
           </div>
         </section>
 

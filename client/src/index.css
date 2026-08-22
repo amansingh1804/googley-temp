@@ -562,12 +562,32 @@ h1 em, h2 em { font-weight: 400; font-style: italic; }
 .telemetry-content {
   grid-column: 2 / -1;
 }
+.spec-content {
+  grid-column: 2 / -1;
+  width: 100%;
+}
+.spec-pipeline-grid {
+  grid-column: 2 / -1;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+  margin-top: 32px;
+}
+@media (max-width: 1090px) {
+  .spec-pipeline-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
 @media (max-width: 700px) {
   .telemetry-section {
     padding-left: 17px;
     padding-right: 17px;
   }
-  .telemetry-content {
+  .telemetry-content, .spec-content, .spec-pipeline-grid {
     grid-column: auto;
   }
+  .spec-pipeline-grid {
+    grid-template-columns: 1fr;
+  }
 }
+
