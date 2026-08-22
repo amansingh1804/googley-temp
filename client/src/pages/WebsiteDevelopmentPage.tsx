@@ -24,7 +24,6 @@ import {
   X,
 } from "lucide-react";
 import { FlipDiskMatrix } from "../components/FlipDiskMatrix";
-import { CarouselStacked } from "../components/CarouselStacked";
 
 function playMechanicalSound(soundOn: boolean, pitch: number = 220) {
   if (!soundOn) return;
@@ -640,14 +639,6 @@ export default function WebsiteDevelopmentPage() {
                 </div>
               </article>
             ))}
-          </div>
-
-          {/* Coverflow 3D Stacked Carousel */}
-          <div className="mt-16 border-t border-[var(--line)] pt-12">
-            <div className="mono text-[10px] uppercase tracking-[0.2em] text-[var(--muted)] mb-6">
-              [COVERFLOW CAROUSEL] / ALL 8 PORTFOLIO BUILDS COMPILED
-            </div>
-            <CarouselStacked />
           </div>
         </section>
 
