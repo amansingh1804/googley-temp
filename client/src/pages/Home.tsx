@@ -18,6 +18,7 @@ import {
   X,
 } from "lucide-react";
 import { FormEvent, useEffect, useMemo, useState } from "react";
+import { Link } from "wouter";
 import { FlipDiskMatrix } from "../components/FlipDiskMatrix";
 import { CarouselStacked } from "../components/CarouselStacked";
 import { Turntable } from "../components/Turntable";
@@ -800,6 +801,16 @@ export default function Home() {
           <div className="service-intro">
             <h2>Services &amp;<br /><em>Platforms.</em></h2>
             <p>Our core engineering capabilities span Website Development &amp; Management and Conversion Rate Optimization (CRO). Select a category and expand any item to view detailed specifications.</p>
+            <div className="pt-2">
+              <Link
+                href="/website-development-management"
+                className="mono text-xs text-[var(--acid)] hover:underline inline-flex items-center gap-1.5 font-bold border-b border-[var(--acid)]/40 pb-0.5"
+                onClick={() => playMechanicalSound(soundOn, 220)}
+              >
+                <span>[OPEN DEDICATED WEBSITE DEV &amp; MANAGEMENT PAGE]</span>
+                <ArrowUpRight size={14} />
+              </Link>
+            </div>
           </div>
           
           {/* Category Filter Bar / Dropdown Selector */}
