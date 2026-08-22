@@ -1,16 +1,19 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, FormEvent } from "react";
 import { Link } from "wouter";
 import {
   ArrowLeft,
   ArrowRight,
   ArrowUpRight,
   Check,
+  ChevronDown,
   Code2,
+  Copy,
   Cpu,
   Globe,
   Layers,
   Layout,
   Menu,
+  Minus,
   Moon,
   Plus,
   ShieldCheck,
@@ -20,6 +23,7 @@ import {
   VolumeX,
   X,
 } from "lucide-react";
+import { FlipDiskMatrix } from "../components/FlipDiskMatrix";
 
 function playMechanicalSound(soundOn: boolean, pitch: number = 220) {
   if (!soundOn) return;
@@ -46,6 +50,21 @@ function playMechanicalSound(soundOn: boolean, pitch: number = 220) {
     // Ignore audio context errors
   }
 }
+
+const ALL_REQUIRED_SERVICES = [
+  "Business Website Development",
+  "Landing Page Development",
+  "E-Commerce Website Development",
+  "Portfolio Website Development",
+  "Custom Website & Web App Development",
+  "Website Redesign & Modernization",
+  "Website Maintenance & Support",
+  "Conversion Rate Optimization (CRO)",
+  "User Experience & Interface Audit",
+  "Speed & Core Web Vitals Optimization",
+  "A/B Testing & Funnel Tuning",
+  "SEO Architecture & Technical Audit",
+];
 
 const serviceItems = [
   {
@@ -191,10 +210,26 @@ export default function WebsiteDevelopmentPage() {
   const [isLight, setIsLight] = useState(false);
   const [soundOn, setSoundOn] = useState(true);
   const [activeItem, setActiveItem] = useState<string>("business-dev");
-  const [activeTab, setActiveTab] = useState<"perf" | "arch" | "stack">("perf");
+  const [expandedItems, setExpandedItems] = useState<Record<string, boolean>>({ "business-dev": true });
   const [menuOpen, setMenuOpen] = useState(false);
   const [time, setTime] = useState("");
   const [simulatedLoad, setSimulatedLoad] = useState(120);
+
+  // Estimator Form state
+  const [formStep, setFormStep] = useState(1);
+  const [formData, setFormData] = useState({
+    name: "",
+    businessName: "",
+    email: "",
+    phone: "",
+    requiredServices: ["Business Website Development"],
+    projectType: "Business Website",
+    budget: "$2,500 - $5,000",
+    timeline: "2-4 Weeks",
+    details: "",
+  });
+  const [servicesDropdownOpen, setServicesDropdownOpen] = useState(false);
+  const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     const updateTime = () => {
@@ -218,7 +253,45 @@ export default function WebsiteDevelopmentPage() {
     setIsLight((prev) => !prev);
   };
 
+  const toggleExpand = (id: string) => {
+    playMechanicalSound(soundOn, 200);
+    setExpandedItems((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
+
   const selectedService = serviceItems.find((s) => s.id === activeItem) || serviceItems[0];
+
+  const handleFormChange = (field: string, value: any) => {
+    setFormData((prev) => ({ ...prev, [field]: value }));
+  };
+
+  const toggleServiceItem = (serviceName: string) => {
+    playMechanicalSound(soundOn, 240);
+    setFormData((prev) => {
+      const exists = prev.requiredServices.includes(serviceName);
+      if (exists) {
+        return { ...prev, requiredServices: prev.requiredServices.filter((s) => s !== serviceName) };
+      } else {
+        return { ...prev, requiredServices: [...prev.requiredServices, serviceName] };
+      }
+    });
+  };
+
+  const copyEmail = () => {
+    playMechanicalSound(soundOn, 300);
+    navigator.clipboard.writeText("hello@googly.dev");
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
+
+  const submitInquiry = (e: FormEvent) => {
+    e.preventDefault();
+    playMechanicalSound(soundOn, 440);
+    if (formStep < 3) {
+      setFormStep((prev) => prev + 1);
+    } else {
+      setFormStep(4);
+    }
+  };
 
   return (
     <div className={`googly-shell relative ${isLight ? "light-mode" : "dark-mode dark"}`}>
@@ -238,11 +311,11 @@ export default function WebsiteDevelopmentPage() {
         </Link>
 
         <nav className="main-nav hide-tablet" aria-label="Primary navigation">
-          <Link href="/#about" onClick={() => playMechanicalSound(soundOn, 140)}>[01. ABOUT]</Link>
-          <Link href="/#work" onClick={() => playMechanicalSound(soundOn, 140)}>[02. WORK]</Link>
-          <Link href="/#services" className="text-[var(--acid)] font-bold" onClick={() => playMechanicalSound(soundOn, 140)}>[03. SERVICES]</Link>
-          <Link href="/#process" onClick={() => playMechanicalSound(soundOn, 140)}>[04. PROCESS]</Link>
-          <Link href="/#contact" onClick={() => playMechanicalSound(soundOn, 140)}>[05. ESTIMATOR]</Link>
+          <a href="/#about" onClick={() => playMechanicalSound(soundOn, 140)}>[01. ABOUT]</a>
+          <a href="/#work" onClick={() => playMechanicalSound(soundOn, 140)}>[02. WORK]</a>
+          <a href="/#services" className="text-[var(--acid)] font-bold" onClick={() => playMechanicalSound(soundOn, 140)}>[03. SERVICES]</a>
+          <a href="/#process" onClick={() => playMechanicalSound(soundOn, 140)}>[04. PROCESS]</a>
+          <a href="#estimator" onClick={() => playMechanicalSound(soundOn, 140)}>[05. ESTIMATOR]</a>
         </nav>
 
         <div className="utility-controls">
@@ -270,9 +343,14 @@ export default function WebsiteDevelopmentPage() {
             <h1>Engineering Resilient<br /><em>Websites</em> &amp; Digital<br />Infrastructure.</h1>
             <div className="hero-bottom">
               <p>From high-converting landing pages and D2C e-commerce storefronts to custom Next.js web applications and ongoing SLA maintenance — we build for speed, accessibility, and scale.</p>
-              <a className="arrow-link" href="#contact" onMouseEnter={() => playMechanicalSound(soundOn, 280)}>
-                Request Build Specs <ArrowUpRight size={19} />
-              </a>
+              <div className="flex flex-wrap items-center gap-4">
+                <a className="arrow-link" href="#estimator" onMouseEnter={() => playMechanicalSound(soundOn, 280)}>
+                  Estimate Website Specs <ArrowUpRight size={19} />
+                </a>
+                <a href="#disciplines" className="mono text-xs text-[var(--muted)] hover:text-[var(--ink)] transition-colors border-b border-[var(--line)] pb-0.5">
+                  EXPLORE 7 DISCIPLINES ↓
+                </a>
+              </div>
             </div>
           </div>
 
@@ -322,6 +400,19 @@ export default function WebsiteDevelopmentPage() {
           </div>
         </section>
 
+        {/* TELEMETRY MATRIX CANVAS */}
+        <section id="telemetry" className="telemetry-section section-grid">
+          <div className="mono section-index">001.5 / CALIBRATION SCREEN</div>
+          <div className="telemetry-content relative py-10 md:py-14 flex flex-col items-center justify-center overflow-hidden border-b border-[var(--line)]">
+            <div className="absolute inset-0 pointer-events-none flex justify-center items-center overflow-hidden select-none">
+              <span className="text-[14vw] font-black tracking-tighter text-neutral-200/5 dark:text-white/5 uppercase font-sans">
+                CALIBRATE
+              </span>
+            </div>
+            <FlipDiskMatrix />
+          </div>
+        </section>
+
         {/* 002 / 7 SUB-DISCIPLINES SHOWCASE */}
         <section id="disciplines" className="about-section section-grid">
           <div className="mono section-index">002 / SUB-DISCIPLINES</div>
@@ -339,7 +430,7 @@ export default function WebsiteDevelopmentPage() {
                   type="button"
                   className={`mono text-xs py-2 px-3 rounded-xs border transition-all cursor-pointer flex items-center gap-2 ${
                     item.id === activeItem
-                      ? "bg-[var(--acid)] text-black border-[var(--acid)] font-bold"
+                      ? "bg-[var(--acid)] text-black border-[var(--acid)] font-bold shadow-md"
                       : "bg-transparent text-[var(--muted)] border-[var(--line)] hover:text-[var(--ink)]"
                   }`}
                   onClick={() => {
@@ -364,9 +455,9 @@ export default function WebsiteDevelopmentPage() {
                     {selectedService.name}
                   </h3>
                 </div>
-                <Link href="/#contact" className="arrow-link text-xs shrink-0 self-start sm:self-auto">
+                <a href="#estimator" className="arrow-link text-xs shrink-0 self-start sm:self-auto" onMouseEnter={() => playMechanicalSound(soundOn, 280)}>
                   Inquire For This Build <ArrowUpRight size={15} />
-                </Link>
+                </a>
               </div>
 
               <p className="text-sm text-[var(--muted)] leading-relaxed">
@@ -407,39 +498,62 @@ export default function WebsiteDevelopmentPage() {
           </div>
         </section>
 
-        {/* 003 / ALL 7 DISCIPLINES GRID */}
+        {/* 003 / ALL 7 DISCIPLINES EXPANDABLE MATRIX */}
         <section className="about-section section-grid">
           <div className="mono section-index">003 / MATRIX</div>
           <div className="about-content">
             <h2>All 7 Development<br />&amp; Management <em>Disciplines.</em></h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
-              {serviceItems.map((item) => (
-                <div key={item.id} className="bg-[var(--surface)] border border-[var(--line)] hover:border-[var(--acid)] p-6 rounded-md transition-all flex flex-col justify-between">
-                  <div>
-                    <div className="flex items-center justify-between mb-3">
-                      <span className="mono text-xs text-[var(--acid)] font-bold">{item.no}</span>
-                      <span className="mono text-[9px] text-[var(--muted)] uppercase px-2 py-0.5 bg-[var(--surface-2)] border border-[var(--line)]">SPEC</span>
-                    </div>
-                    <h3 className="text-lg font-sans font-medium text-[var(--ink)] mb-2">{item.name}</h3>
-                    <p className="text-xs text-[var(--muted)] leading-relaxed mb-4">{item.description}</p>
-                  </div>
-                  <div className="pt-3 border-t border-[var(--line)] flex items-center justify-between">
+            <div className="space-y-4 mt-6">
+              {serviceItems.map((item) => {
+                const isExpanded = !!expandedItems[item.id];
+                return (
+                  <div key={item.id} className="bg-[var(--surface)] border border-[var(--line)] rounded-md overflow-hidden transition-all">
                     <button
                       type="button"
-                      className="mono text-[10px] text-[var(--acid)] hover:underline cursor-pointer flex items-center gap-1"
-                      onClick={() => {
-                        playMechanicalSound(soundOn, 200);
-                        setActiveItem(item.id);
-                        document.getElementById("disciplines")?.scrollIntoView({ behavior: "smooth" });
-                      }}
+                      className="w-full p-5 text-left flex items-center justify-between cursor-pointer hover:bg-[var(--surface-2)] transition-colors"
+                      onClick={() => toggleExpand(item.id)}
                     >
-                      <span>INSPECT DETAILS</span>
-                      <Plus size={12} />
+                      <div className="flex items-center gap-3">
+                        <span className="mono text-xs text-[var(--acid)] font-bold">{item.no}</span>
+                        <h3 className="text-lg font-sans font-medium text-[var(--ink)]">{item.name}</h3>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <span className="mono text-[9px] text-[var(--muted)] uppercase px-2 py-0.5 bg-[var(--surface-2)] border border-[var(--line)] hidden sm:inline">
+                          {item.tagline}
+                        </span>
+                        {isExpanded ? <Minus size={16} className="text-[var(--acid)]" /> : <Plus size={16} className="text-[var(--muted)]" />}
+                      </div>
                     </button>
-                    <Link href="/#contact" className="mono text-[10px] text-[var(--muted)] hover:text-[var(--ink)]">BUILD THIS →</Link>
+
+                    {isExpanded && (
+                      <div className="p-5 pt-0 border-t border-[var(--line)] space-y-4 bg-[var(--surface-2)]/50">
+                        <p className="text-xs text-[var(--muted)] leading-relaxed pt-3">{item.description}</p>
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+                          <div>
+                            <span className="mono text-[10px] text-[var(--acid)] font-bold block mb-1">SUITABLE USE CASES:</span>
+                            <span className="text-[var(--muted)]">{item.suitableFor}</span>
+                          </div>
+                          <div>
+                            <span className="mono text-[10px] text-[var(--acid)] font-bold block mb-1">RECOMMENDED STACK:</span>
+                            <div className="flex flex-wrap gap-1.5 pt-0.5">
+                              {item.techStack.map((t) => (
+                                <span key={t} className="mono text-[9px] px-2 py-0.5 bg-[var(--surface)] border border-[var(--line)] rounded-xs">
+                                  {t}
+                                </span>
+                              ))}
+                            </div>
+                          </div>
+                        </div>
+                        <div className="pt-2 flex justify-between items-center">
+                          <a href="#estimator" className="mono text-[10px] text-[var(--acid)] hover:underline inline-flex items-center gap-1 font-bold">
+                            <span>INQUIRE FOR THIS BUILD →</span>
+                          </a>
+                        </div>
+                      </div>
+                    )}
                   </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </div>
         </section>
@@ -468,6 +582,269 @@ export default function WebsiteDevelopmentPage() {
             </div>
           </div>
         </section>
+
+        {/* 005 / INTAKE ESTIMATOR SECTION */}
+        <section id="estimator" className="contact-section section-grid">
+          <div className="mono section-index">005 / PROJECT ESTIMATOR</div>
+          <div className="contact-copy">
+            <h2>Estimate Your<br />Website <em>Specs.</em></h2>
+            <p>Fill out our secure, step-by-step telemetry estimator for Website Development &amp; Management. We will analyze your specifications and respond within 2 working days.</p>
+            <div className="contact-direct">
+              <a href="mailto:hello@googly.dev">hello@googly.dev <ArrowUpRight size={16} /></a>
+              <button onClick={copyEmail}>{copied ? <Check size={15} /> : <Copy size={15} />} {copied ? "COPIED" : "COPY ADDRESS"}</button>
+            </div>
+          </div>
+
+          <form className="inquiry-form" onSubmit={submitInquiry}>
+            <div className="estimator-progress">
+              <span>ESTIMATOR STEP {formStep} OF 3</span>
+              <div className="estimator-progress-bar">
+                <div 
+                  className="estimator-progress-fill" 
+                  style={{ width: `${formStep === 4 ? 100 : (formStep - 1) * 50}%` }} 
+                />
+              </div>
+              <span>{formStep === 4 ? "COMPLETE" : `${Math.round((formStep - 1) * 50)}%`}</span>
+            </div>
+
+            {formStep === 1 && (
+              <div className="estimator-step">
+                <fieldset>
+                  <legend>01 / CORE INTAKE DETAILS</legend>
+                  <div className="field-grid">
+                    <label>FULL NAME *
+                      <input 
+                        required 
+                        type="text" 
+                        value={formData.name} 
+                        onChange={(e) => handleFormChange("name", e.target.value)}
+                        placeholder="Your name" 
+                      />
+                    </label>
+                    <label>BUSINESS / BRAND NAME *
+                      <input 
+                        required 
+                        type="text" 
+                        value={formData.businessName} 
+                        onChange={(e) => handleFormChange("businessName", e.target.value)}
+                        placeholder="e.g. Acme Corp" 
+                      />
+                    </label>
+                  </div>
+                  <div className="field-grid" style={{ paddingTop: "12px" }}>
+                    <label>EMAIL ADDRESS *
+                      <input 
+                        required 
+                        type="email" 
+                        value={formData.email} 
+                        onChange={(e) => handleFormChange("email", e.target.value)}
+                        placeholder="you@domain.com" 
+                      />
+                    </label>
+                    <label>PHONE NUMBER *
+                      <input 
+                        required 
+                        type="tel" 
+                        value={formData.phone} 
+                        onChange={(e) => handleFormChange("phone", e.target.value)}
+                        placeholder="Contact number" 
+                      />
+                    </label>
+                  </div>
+                  
+                  {/* Required Services Dropdown (Form-Native Style) */}
+                  <div className="wide-field relative" style={{ paddingTop: "14px" }}>
+                    <label style={{ display: "block", marginBottom: "4px", color: "var(--muted)", fontSize: "10px", font: "10px 'DM Mono', monospace" }}>
+                      REQUIRED SERVICES * (SELECT ALL THAT APPLY)
+                    </label>
+
+                    <button
+                      type="button"
+                      style={{
+                        width: "100%",
+                        textAlign: "left",
+                        background: "transparent",
+                        border: "0",
+                        borderBottom: `1px solid ${servicesDropdownOpen ? "var(--acid)" : "var(--line)"}`,
+                        borderRadius: "0",
+                        padding: "8px 0",
+                        color: formData.requiredServices.length > 0 ? "var(--ink)" : "var(--muted)",
+                        fontSize: "13px",
+                        fontFamily: "'DM Mono', monospace",
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "space-between",
+                        cursor: "pointer",
+                        transition: "border-color .18s var(--ease-out)"
+                      }}
+                      onClick={() => setServicesDropdownOpen(!servicesDropdownOpen)}
+                    >
+                      <span>
+                        {formData.requiredServices.length === 0
+                          ? "SELECT REQUIRED SERVICES..."
+                          : `${formData.requiredServices.length} SERVICE${formData.requiredServices.length > 1 ? "S" : ""} SELECTED`}
+                      </span>
+                      <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
+                        {formData.requiredServices.length > 0 && (
+                          <span className="mono" style={{ fontSize: "9px", color: "var(--acid)", background: "var(--surface-2)", padding: "2px 6px" }}>
+                            {formData.requiredServices.length}
+                          </span>
+                        )}
+                        <ChevronDown size={14} style={{ color: servicesDropdownOpen ? "var(--acid)" : "var(--muted)", transform: servicesDropdownOpen ? "rotate(180deg)" : "rotate(0deg)", transition: "transform 0.2s, color 0.2s" }} />
+                      </div>
+                    </button>
+
+                    {servicesDropdownOpen && (
+                      <div
+                        style={{
+                          position: "absolute",
+                          left: 0,
+                          right: 0,
+                          top: "100%",
+                          marginTop: "4px",
+                          background: "var(--surface)",
+                          border: "1px solid var(--line)",
+                          boxShadow: "0 12px 30px rgba(0,0,0,0.6)",
+                          padding: "12px",
+                          zIndex: 50,
+                        }}
+                      >
+                        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(180px, 1fr))", gap: "8px" }}>
+                          {ALL_REQUIRED_SERVICES.map((serviceName) => {
+                            const isSelected = formData.requiredServices.includes(serviceName);
+                            return (
+                              <button
+                                key={serviceName}
+                                type="button"
+                                className={`choice-grid ${isSelected ? "selected" : ""}`}
+                                style={{
+                                  padding: "8px 10px",
+                                  fontSize: "10px",
+                                  fontFamily: "'DM Mono', monospace",
+                                  display: "flex",
+                                  alignItems: "center",
+                                  justifyContent: "space-between",
+                                  textAlign: "left",
+                                  cursor: "pointer",
+                                  border: `1px solid ${isSelected ? "var(--acid)" : "var(--line)"}`,
+                                  background: isSelected ? "var(--acid)" : "var(--surface-2)",
+                                  color: isSelected ? "#111" : "var(--ink)",
+                                  fontWeight: isSelected ? "bold" : "normal",
+                                }}
+                                onClick={() => toggleServiceItem(serviceName)}
+                              >
+                                <span>{serviceName}</span>
+                                {isSelected && <Check size={12} style={{ color: "#111" }} />}
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                </fieldset>
+                <div className="form-actions">
+                  <button type="submit" className="form-button" onMouseEnter={() => playMechanicalSound(soundOn, 240)}>
+                    Proceed to Scope Spec →
+                  </button>
+                </div>
+              </div>
+            )}
+
+            {formStep === 2 && (
+              <div className="estimator-step">
+                <fieldset>
+                  <legend>02 / SCOPE &amp; TIMELINE</legend>
+                  <div className="wide-field">
+                    <label>EXPECTED BUDGET RANGE
+                      <div className="choice-row">
+                        {["< $2,500", "$2,500 - $5,000", "$5,000 - $10,000", "$10,000+"].map((b) => (
+                          <button
+                            key={b}
+                            type="button"
+                            className={`choice-grid ${formData.budget === b ? "selected" : ""}`}
+                            onClick={() => { playMechanicalSound(soundOn, 220); handleFormChange("budget", b); }}
+                          >
+                            {b}
+                          </button>
+                        ))}
+                      </div>
+                    </label>
+                  </div>
+                  <div className="wide-field" style={{ paddingTop: "14px" }}>
+                    <label>TARGET LAUNCH TIMELINE
+                      <div className="choice-row">
+                        {["Urgent (< 2 Wks)", "2-4 Weeks", "1-2 Months", "Flexible"].map((t) => (
+                          <button
+                            key={t}
+                            type="button"
+                            className={`choice-grid ${formData.timeline === t ? "selected" : ""}`}
+                            onClick={() => { playMechanicalSound(soundOn, 220); handleFormChange("timeline", t); }}
+                          >
+                            {t}
+                          </button>
+                        ))}
+                      </div>
+                    </label>
+                  </div>
+                </fieldset>
+                <div className="form-actions flex justify-between">
+                  <button type="button" className="utility-button" onClick={() => setFormStep(1)}>
+                    ← Back
+                  </button>
+                  <button type="submit" className="form-button" onMouseEnter={() => playMechanicalSound(soundOn, 260)}>
+                    Proceed to Requirements →
+                  </button>
+                </div>
+              </div>
+            )}
+
+            {formStep === 3 && (
+              <div className="estimator-step">
+                <fieldset>
+                  <legend>03 / PROJECT DETAILS &amp; GOALS</legend>
+                  <div className="wide-field">
+                    <label>PROJECT SPECIFICATIONS &amp; GOALS
+                      <textarea
+                        rows={4}
+                        value={formData.details}
+                        onChange={(e) => handleFormChange("details", e.target.value)}
+                        placeholder="Tell us about your brand goals, target features, current website URL (if any), or design references..."
+                      />
+                    </label>
+                  </div>
+                </fieldset>
+                <div className="form-actions flex justify-between">
+                  <button type="button" className="utility-button" onClick={() => setFormStep(2)}>
+                    ← Back
+                  </button>
+                  <button type="submit" className="form-button highlight" onMouseEnter={() => playMechanicalSound(soundOn, 360)}>
+                    Submit Project Proposal Specs →
+                  </button>
+                </div>
+              </div>
+            )}
+
+            {formStep === 4 && (
+              <div className="estimator-complete text-center py-8 space-y-4">
+                <div className="inline-flex p-3 bg-[var(--acid)] text-black rounded-full mb-2">
+                  <Check size={28} />
+                </div>
+                <h3 className="text-2xl font-sans font-medium text-[var(--ink)]">
+                  Estimator Specifications Received.
+                </h3>
+                <p className="text-xs text-[var(--muted)] max-w-md mx-auto leading-relaxed">
+                  Thank you, <b>{formData.name}</b>. Our team will review your specifications for <b>{formData.businessName}</b> and send a detailed project scope estimate to <b>{formData.email}</b> within 2 working days.
+                </p>
+                <div className="pt-4">
+                  <button type="button" className="utility-button" onClick={() => { setFormStep(1); setFormData({ ...formData, details: "" }); }}>
+                    Submit Another Estimate
+                  </button>
+                </div>
+              </div>
+            )}
+          </form>
+        </section>
       </main>
 
       {/* FOOTER */}
@@ -489,18 +866,18 @@ export default function WebsiteDevelopmentPage() {
             <Link href="/" onClick={() => setMenuOpen(false)}>
               <span className="mono">00</span> HOME <ArrowUpRight size={22} />
             </Link>
-            <Link href="/#about" onClick={() => setMenuOpen(false)}>
+            <a href="/#about" onClick={() => setMenuOpen(false)}>
               <span className="mono">01</span> ABOUT <ArrowUpRight size={22} />
-            </Link>
-            <Link href="/#work" onClick={() => setMenuOpen(false)}>
+            </a>
+            <a href="/#work" onClick={() => setMenuOpen(false)}>
               <span className="mono">02</span> WORK <ArrowUpRight size={22} />
-            </Link>
-            <Link href="/#services" onClick={() => setMenuOpen(false)}>
+            </a>
+            <a href="/#services" onClick={() => setMenuOpen(false)}>
               <span className="mono">03</span> SERVICES <ArrowUpRight size={22} />
-            </Link>
-            <Link href="/#contact" onClick={() => setMenuOpen(false)}>
+            </a>
+            <a href="#estimator" onClick={() => setMenuOpen(false)}>
               <span className="mono">04</span> ESTIMATOR <ArrowUpRight size={22} />
-            </Link>
+            </a>
           </nav>
         </div>
       )}
