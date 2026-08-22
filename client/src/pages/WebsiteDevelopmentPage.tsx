@@ -1,4 +1,4 @@
-import React, { useState, useEffect, FormEvent } from "react";
+import React, { useState, useEffect, useMemo, FormEvent } from "react";
 import { Link } from "wouter";
 import {
   ArrowLeft,
@@ -24,6 +24,7 @@ import {
   X,
 } from "lucide-react";
 import { FlipDiskMatrix } from "../components/FlipDiskMatrix";
+import { CarouselStacked } from "../components/CarouselStacked";
 
 function playMechanicalSound(soundOn: boolean, pitch: number = 220) {
   if (!soundOn) return;
@@ -49,6 +50,171 @@ function playMechanicalSound(soundOn: boolean, pitch: number = 220) {
   } catch {
     // Ignore audio context errors
   }
+}
+
+type Category = "All" | "Landing Pages" | "Business Websites" | "E-Commerce" | "Portfolios" | "Custom";
+
+type Project = {
+  id: string;
+  title: string;
+  category: Exclude<Category, "All">;
+  platform: string;
+  year: string;
+  summary: string;
+  tags: string[];
+  image: string;
+  url: string;
+  tone: string;
+  featured?: boolean;
+};
+
+const projects: Project[] = [
+  {
+    id: "PRJ-001",
+    title: "White Story RK",
+    category: "E-Commerce",
+    platform: "Custom / Shopify",
+    year: "2026",
+    summary: "An elegant fashion & apparel storefront engineered for modern brand storytelling and seamless transactions.",
+    tags: ["Shopify", "Fashion", "E-Commerce"],
+    image: "/works/1.jpeg",
+    url: "https://whitestoryrk.com",
+    tone: "bone",
+    featured: true,
+  },
+  {
+    id: "PRJ-002",
+    title: "Lamont",
+    category: "Business Websites",
+    platform: "Custom / React",
+    year: "2026",
+    summary: "A high-end corporate digital surface featuring refined layout geometry and responsive interactions.",
+    tags: ["React", "Corporate", "GSAP"],
+    image: "/works/2.jpeg",
+    url: "https://www.lamont.co.in/",
+    tone: "steel",
+    featured: true,
+  },
+  {
+    id: "PRJ-003",
+    title: "Eco Carry",
+    category: "Landing Pages",
+    platform: "Webflow / Shopify",
+    year: "2025",
+    summary: "A sustainable product showcase highlighting eco-conscious materials, brand story, and direct ordering.",
+    tags: ["Webflow", "Sustainable", "CRO"],
+    image: "/works/3.jpeg",
+    url: "https://ecocarry.co",
+    tone: "lime",
+    featured: false,
+  },
+  {
+    id: "PRJ-004",
+    title: "Auramed Enterprise",
+    category: "Business Websites",
+    platform: "WordPress / Custom",
+    year: "2025",
+    summary: "A healthcare enterprise portal delivering clinical clarity, service breakdowns, and trust.",
+    tags: ["Healthcare", "Enterprise", "CMS"],
+    image: "/works/4.jpeg",
+    url: "https://www.auramedenterprise.com/",
+    tone: "steel",
+    featured: false,
+  },
+  {
+    id: "PRJ-005",
+    title: "My House Mart",
+    category: "E-Commerce",
+    platform: "Shopify / Custom",
+    year: "2026",
+    summary: "A high-volume home & living marketplace optimized for intuitive product discovery and fast checkout.",
+    tags: ["Shopify", "Catalog", "Retail"],
+    image: "/works/5.jpeg",
+    url: "https://myhousemart.shop",
+    tone: "bone",
+    featured: false,
+  },
+  {
+    id: "PRJ-006",
+    title: "Cartonlux",
+    category: "Custom",
+    platform: "Next.js / API",
+    year: "2026",
+    summary: "A custom B2B packaging solutions platform engineered for specification quotes and global logistics.",
+    tags: ["Next.js", "B2B", "Packaging"],
+    image: "/works/6.jpeg",
+    url: "https://www.cartonlux.com.au/",
+    tone: "ink",
+    featured: true,
+  },
+  {
+    id: "PRJ-007",
+    title: "The Brown",
+    category: "Portfolios",
+    platform: "Framer / Motion",
+    year: "2026",
+    summary: "A rich aesthetic digital experience for a boutique culinary & lifestyle brand, crafted with fluid motion.",
+    tags: ["Framer", "Lifestyle", "Motion"],
+    image: "/works/7.jpeg",
+    url: "https://thebrown.co.in/",
+    tone: "lime",
+    featured: true,
+  },
+  {
+    id: "PRJ-008",
+    title: "Hiva Jewels",
+    category: "E-Commerce",
+    platform: "Shopify / Liquid",
+    year: "2026",
+    summary: "A luxury fine jewelry storefront featuring high-resolution craftsmanship display and bespoke buyer workflows.",
+    tags: ["Shopify", "Luxury", "Jewelry"],
+    image: "/works/8.jpeg",
+    url: "https://hivajewels.com",
+    tone: "ink",
+    featured: false,
+  },
+];
+
+const filters: { label: Category; count: string }[] = [
+  { label: "All", count: "08" },
+  { label: "Landing Pages", count: "01" },
+  { label: "Business Websites", count: "02" },
+  { label: "E-Commerce", count: "03" },
+  { label: "Portfolios", count: "01" },
+  { label: "Custom", count: "01" },
+];
+
+function ProjectVisual({ project }: { project: Project }) {
+  const [imgError, setImgError] = useState(false);
+
+  if (!imgError && project.image) {
+    return (
+      <img
+        src={project.image}
+        alt={project.title}
+        className="project-image"
+        onError={() => setImgError(true)}
+      />
+    );
+  }
+
+  return (
+    <div className="css-visual">
+      {project.tone === "lime" ? (
+        <div className="css-visual-type">
+          <span>{project.title.slice(0, 3)}</span>
+          <span>{project.title.slice(3, 6) || "SYS"}</span>
+          <i />
+        </div>
+      ) : (
+        <div className="css-visual-index">
+          <div className="index-grid" />
+          <div className="index-note">{project.title.toUpperCase()} // WORK SPEC</div>
+          <div className="index-sun" />
+        </div>
+      )}
+    </div>
+  );
 }
 
 const ALL_REQUIRED_SERVICES = [
@@ -210,6 +376,7 @@ export default function WebsiteDevelopmentPage() {
   const [isLight, setIsLight] = useState(false);
   const [soundOn, setSoundOn] = useState(true);
   const [activeItem, setActiveItem] = useState<string>("business-dev");
+  const [activeFilter, setActiveFilter] = useState<Category>("All");
   const [expandedItems, setExpandedItems] = useState<Record<string, boolean>>({ "business-dev": true });
   const [menuOpen, setMenuOpen] = useState(false);
   const [time, setTime] = useState("");
@@ -257,6 +424,16 @@ export default function WebsiteDevelopmentPage() {
     playMechanicalSound(soundOn, 200);
     setExpandedItems((prev) => ({ ...prev, [id]: !prev[id] }));
   };
+
+  const chooseFilter = (label: Category) => {
+    playMechanicalSound(soundOn, 260);
+    setActiveFilter(label);
+  };
+
+  const filteredProjects = useMemo(() => {
+    if (activeFilter === "All") return projects;
+    return projects.filter((project) => project.category === activeFilter);
+  }, [activeFilter]);
 
   const selectedService = serviceItems.find((s) => s.id === activeItem) || serviceItems[0];
 
@@ -312,9 +489,9 @@ export default function WebsiteDevelopmentPage() {
 
         <nav className="main-nav hide-tablet" aria-label="Primary navigation">
           <a href="/#about" onClick={() => playMechanicalSound(soundOn, 140)}>[01. ABOUT]</a>
-          <a href="/#work" onClick={() => playMechanicalSound(soundOn, 140)}>[02. WORK]</a>
-          <a href="/#services" className="text-[var(--acid)] font-bold" onClick={() => playMechanicalSound(soundOn, 140)}>[03. SERVICES]</a>
-          <a href="/#process" onClick={() => playMechanicalSound(soundOn, 140)}>[04. PROCESS]</a>
+          <a href="#work" onClick={() => playMechanicalSound(soundOn, 140)}>[02. WORK]</a>
+          <a href="#disciplines" className="text-[var(--acid)] font-bold" onClick={() => playMechanicalSound(soundOn, 140)}>[03. DISCIPLINES]</a>
+          <a href="#pipeline" onClick={() => playMechanicalSound(soundOn, 140)}>[04. PIPELINE]</a>
           <a href="#estimator" onClick={() => playMechanicalSound(soundOn, 140)}>[05. ESTIMATOR]</a>
         </nav>
 
@@ -347,8 +524,8 @@ export default function WebsiteDevelopmentPage() {
                 <a className="arrow-link" href="#estimator" onMouseEnter={() => playMechanicalSound(soundOn, 280)}>
                   Estimate Website Specs <ArrowUpRight size={19} />
                 </a>
-                <a href="#disciplines" className="mono text-xs text-[var(--muted)] hover:text-[var(--ink)] transition-colors border-b border-[var(--line)] pb-0.5">
-                  EXPLORE 7 DISCIPLINES ↓
+                <a href="#work" className="mono text-xs text-[var(--muted)] hover:text-[var(--ink)] transition-colors border-b border-[var(--line)] pb-0.5">
+                  VIEW ALL CLIENT WORKS ↓
                 </a>
               </div>
             </div>
@@ -386,8 +563,8 @@ export default function WebsiteDevelopmentPage() {
             </div>
 
             <div className="hero-counter mono">
-              <span>001 — 007</span>
-              <span>DISCIPLINES / nominal</span>
+              <span>001 — 008</span>
+              <span>PROJECTS / nominal</span>
             </div>
           </aside>
 
@@ -413,9 +590,70 @@ export default function WebsiteDevelopmentPage() {
           </div>
         </section>
 
-        {/* 002 / 7 SUB-DISCIPLINES SHOWCASE */}
+        {/* 002 / SELECTED WORK & PROJECT PORTFOLIO SHOWCASE */}
+        <section id="work" className="work-section">
+          <div className="section-heading section-grid">
+            <div className="mono section-index">002 / CLIENT WORKS</div>
+            <div><h2>Engineered Web<br />&amp; E-Commerce <em>Builds.</em></h2></div>
+            <p>Explore our recent website development projects, custom web platforms, e-commerce storefronts, and conversion-focused digital surfaces.</p>
+          </div>
+          <div className="filter-row" role="tablist" aria-label="Filter projects">
+            {filters.map((filter) => (
+              <button type="button" key={filter.label} className={activeFilter === filter.label ? "active" : ""} onClick={() => chooseFilter(filter.label)} role="tab" aria-selected={activeFilter === filter.label}>
+                <span>{filter.label === "All" ? "ALL WORKS" : filter.label.toUpperCase()}</span><b>{filter.count}</b>
+              </button>
+            ))}
+          </div>
+          <div className="project-grid">
+            {filteredProjects.map((project, index) => (
+              <article className={`project-card project-card-${index % 4}`} key={project.id} onMouseEnter={() => playMechanicalSound(soundOn, 130)}>
+                <div className="project-meta mono"><span>ID: {project.id}</span><span>PLATFORM: {project.platform}</span><span>YEAR: {project.year}</span></div>
+                <a href={project.url} target="_blank" rel="noopener noreferrer" className="block relative group">
+                  <div className={`project-visual tone-${project.tone}`}>
+                    <ProjectVisual project={project} />
+                    <div className="scan-lines" />
+                  </div>
+                </a>
+                <div className="project-copy">
+                  <div>
+                    <span className="mono project-category">{project.category}</span>
+                    <h3>
+                      <a href={project.url} target="_blank" rel="noopener noreferrer" className="hover:text-[var(--acid)] transition-colors">
+                        {project.title}
+                      </a>
+                    </h3>
+                  </div>
+                  <p>{project.summary}</p>
+                </div>
+                <div className="project-footer">
+                  <span className="mono">{project.tags.join(" / ")}</span>
+                  <a
+                    href={project.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Visit ${project.title}`}
+                    className="project-link-btn"
+                    onClick={() => playMechanicalSound(soundOn, 350)}
+                  >
+                    <ArrowUpRight size={17} />
+                  </a>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          {/* Coverflow 3D Stacked Carousel */}
+          <div className="mt-16 border-t border-[var(--line)] pt-12">
+            <div className="mono text-[10px] uppercase tracking-[0.2em] text-[var(--muted)] mb-6">
+              [COVERFLOW CAROUSEL] / ALL 8 PORTFOLIO BUILDS COMPILED
+            </div>
+            <CarouselStacked />
+          </div>
+        </section>
+
+        {/* 003 / 7 SUB-DISCIPLINES SHOWCASE */}
         <section id="disciplines" className="about-section section-grid">
-          <div className="mono section-index">002 / SUB-DISCIPLINES</div>
+          <div className="mono section-index">003 / SUB-DISCIPLINES</div>
           <div className="spec-content space-y-6">
             <div>
               <h2>7 Website Development<br />&amp; Management <em>Disciplines.</em></h2>
@@ -500,9 +738,9 @@ export default function WebsiteDevelopmentPage() {
           </div>
         </section>
 
-        {/* 003 / ALL 7 DISCIPLINES EXPANDABLE MATRIX */}
+        {/* 004 / ALL 7 DISCIPLINES EXPANDABLE MATRIX */}
         <section className="about-section section-grid">
-          <div className="mono section-index">003 / MATRIX</div>
+          <div className="mono section-index">004 / MATRIX</div>
           <div className="spec-content space-y-4">
             <h2>All 7 Development<br />&amp; Management <em>Disciplines.</em></h2>
             <div className="space-y-3 mt-6">
@@ -560,9 +798,9 @@ export default function WebsiteDevelopmentPage() {
           </div>
         </section>
 
-        {/* 004 / 5-STEP STANDARD DEV PIPELINE */}
-        <section className="about-section section-grid">
-          <div className="mono section-index">004 / PIPELINE</div>
+        {/* 005 / 5-STEP STANDARD DEV PIPELINE */}
+        <section id="pipeline" className="about-section section-grid">
+          <div className="mono section-index">005 / PIPELINE</div>
           <div className="spec-content">
             <h2>5-Step Web Engineering<br /><em>Pipeline.</em></h2>
           </div>
@@ -585,9 +823,9 @@ export default function WebsiteDevelopmentPage() {
           </div>
         </section>
 
-        {/* 005 / INTAKE ESTIMATOR SECTION */}
+        {/* 006 / INTAKE ESTIMATOR SECTION */}
         <section id="estimator" className="contact-section section-grid">
-          <div className="mono section-index">005 / PROJECT ESTIMATOR</div>
+          <div className="mono section-index">006 / PROJECT ESTIMATOR</div>
           <div className="contact-copy">
             <h2>Estimate Your<br />Website <em>Specs.</em></h2>
             <p>Fill out our secure, step-by-step telemetry estimator for Website Development &amp; Management. We will analyze your specifications and respond within 2 working days.</p>
@@ -871,11 +1109,11 @@ export default function WebsiteDevelopmentPage() {
             <a href="/#about" onClick={() => setMenuOpen(false)}>
               <span className="mono">01</span> ABOUT <ArrowUpRight size={22} />
             </a>
-            <a href="/#work" onClick={() => setMenuOpen(false)}>
-              <span className="mono">02</span> WORK <ArrowUpRight size={22} />
+            <a href="#work" onClick={() => setMenuOpen(false)}>
+              <span className="mono">02</span> CLIENT WORKS <ArrowUpRight size={22} />
             </a>
-            <a href="/#services" onClick={() => setMenuOpen(false)}>
-              <span className="mono">03</span> SERVICES <ArrowUpRight size={22} />
+            <a href="#disciplines" onClick={() => setMenuOpen(false)}>
+              <span className="mono">03</span> DISCIPLINES <ArrowUpRight size={22} />
             </a>
             <a href="#estimator" onClick={() => setMenuOpen(false)}>
               <span className="mono">04</span> ESTIMATOR <ArrowUpRight size={22} />
