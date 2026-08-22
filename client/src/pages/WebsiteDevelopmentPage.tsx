@@ -10,21 +10,16 @@ import {
   Globe,
   Layers,
   Layout,
-  Lock,
   Menu,
   Moon,
   Plus,
-  Rocket,
   ShieldCheck,
-  ShoppingBag,
   Smartphone,
   Sun,
   Volume2,
   VolumeX,
-  Wrench,
   X,
 } from "lucide-react";
-import { FlipDiskMatrix } from "../components/FlipDiskMatrix";
 
 function playMechanicalSound(soundOn: boolean, pitch: number = 220) {
   if (!soundOn) return;
@@ -199,8 +194,6 @@ export default function WebsiteDevelopmentPage() {
   const [activeTab, setActiveTab] = useState<"perf" | "arch" | "stack">("perf");
   const [menuOpen, setMenuOpen] = useState(false);
   const [time, setTime] = useState("");
-
-  // Simulated live slider metric
   const [simulatedLoad, setSimulatedLoad] = useState(120);
 
   useEffect(() => {
@@ -247,7 +240,7 @@ export default function WebsiteDevelopmentPage() {
         <nav className="main-nav hide-tablet" aria-label="Primary navigation">
           <Link href="/#about" onClick={() => playMechanicalSound(soundOn, 140)}>[01. ABOUT]</Link>
           <Link href="/#work" onClick={() => playMechanicalSound(soundOn, 140)}>[02. WORK]</Link>
-          <Link href="/#services" className="text-[var(--acid)]" onClick={() => playMechanicalSound(soundOn, 140)}>[03. SERVICES]</Link>
+          <Link href="/#services" className="text-[var(--acid)] font-bold" onClick={() => playMechanicalSound(soundOn, 140)}>[03. SERVICES]</Link>
           <Link href="/#process" onClick={() => playMechanicalSound(soundOn, 140)}>[04. PROCESS]</Link>
           <Link href="/#contact" onClick={() => playMechanicalSound(soundOn, 140)}>[05. ESTIMATOR]</Link>
         </nav>
@@ -269,202 +262,85 @@ export default function WebsiteDevelopmentPage() {
       </header>
 
       <main id="top" className="relative z-10">
-        {/* BREADCRUMB STRIP */}
-        <div className="section-grid border-b border-[var(--line)] py-3">
-          <div className="mono text-[10px] text-[var(--muted)] flex items-center gap-2 col-span-full">
-            <Link href="/" className="hover:text-[var(--acid)] transition-colors">HOME</Link>
-            <span>/</span>
-            <Link href="/#services" className="hover:text-[var(--acid)] transition-colors">SERVICES</Link>
-            <span>/</span>
-            <span className="text-[var(--acid)] font-bold">WEBSITE DEVELOPMENT &amp; MANAGEMENT</span>
-          </div>
-        </div>
-
-        {/* DYNAMIC HERO SECTION */}
-        <section className="section-grid py-12 md:py-20 border-b border-[var(--line)] relative overflow-hidden">
-          <div className="mono section-index">001 / SERVICE SPECIFICATION</div>
-          
-          <div className="col-span-1 md:col-span-2 space-y-6">
-            <div className="inline-flex items-center gap-2 px-2.5 py-1 bg-[var(--surface-2)] border border-[var(--acid)]/30 rounded-xs">
-              <span className="w-2 h-2 rounded-full bg-[var(--acid)] animate-pulse" />
-              <span className="mono text-[10px] uppercase text-[var(--acid)] tracking-widest font-bold">
-                CAPABILITY 01 // CORE ENGINEERING &amp; MANAGEMENT
-              </span>
-            </div>
-
-            <h1 className="text-4xl sm:text-6xl lg:text-7xl font-sans font-medium tracking-tight leading-[0.95] max-w-4xl">
-              Engineering Resilient Websites &amp; <em>High-Velocity</em> Infrastructure.
-            </h1>
-
-            <p className="text-base md:text-lg text-[var(--muted)] max-w-2xl font-sans leading-relaxed">
-              From high-converting landing pages and D2C e-commerce stores to custom Next.js web applications and ongoing SLA maintenance — we build for speed, accessibility, and measurable growth.
-            </p>
-
-            <div className="pt-4 flex flex-wrap items-center gap-4">
-              <a href="/#contact" className="arrow-link" onMouseEnter={() => playMechanicalSound(soundOn, 280)}>
-                Request Development Specs <ArrowUpRight size={19} />
-              </a>
-              <a href="#disciplines" className="mono text-xs text-[var(--muted)] hover:text-[var(--ink)] transition-colors border-b border-[var(--line)] pb-0.5">
-                EXPLORE 7 SUB-DISCIPLINES ↓
+        {/* HERO SECTION */}
+        <section id="hero" className="hero section-grid">
+          <div className="hero-index mono">001 / SERVICE SPECIFICATION</div>
+          <div className="hero-main">
+            <div className="available mono"><i /> CAPABILITY 01 <span>[WEBSITE DEV &amp; MANAGEMENT]</span></div>
+            <h1>Engineering Resilient<br /><em>Websites</em> &amp; Digital<br />Infrastructure.</h1>
+            <div className="hero-bottom">
+              <p>From high-converting landing pages and D2C e-commerce storefronts to custom Next.js web applications and ongoing SLA maintenance — we build for speed, accessibility, and scale.</p>
+              <a className="arrow-link" href="#contact" onMouseEnter={() => playMechanicalSound(soundOn, 280)}>
+                Request Build Specs <ArrowUpRight size={19} />
               </a>
             </div>
           </div>
 
-          {/* DYNAMIC HERO INTERACTIVE CANVAS / TELEMETRY SIMULATOR */}
-          <div className="col-span-1 md:col-span-3 lg:col-span-1 mt-8 lg:mt-0 bg-[var(--surface)] border border-[var(--line)] rounded-md p-5 flex flex-col justify-between shadow-2xl relative">
-            <div className="flex items-center justify-between border-b border-[var(--line)] pb-3 mb-4">
-              <div className="mono text-[10px] text-[var(--muted)] flex items-center gap-2">
-                <Cpu size={14} className="text-[var(--acid)]" />
-                <span>DYNAMIC TELEMETRY MATRIX</span>
-              </div>
-              <span className="mono text-[9px] text-[var(--acid)] bg-[#111] px-2 py-0.5 border border-[var(--acid)]/30">
-                LIVE / NOMINAL
-              </span>
+          {/* SIDEBAR TELEMETRY SIMULATOR */}
+          <aside className="hero-side relative overflow-hidden">
+            <div className="hero-signal">
+              <span className="hero-signal-dot" />
+              <span className="mono">WEBSITE.ENGINE<br />SPECIFICATION</span>
             </div>
 
-            {/* Mode Switcher Tabs */}
-            <div className="grid grid-cols-3 gap-1 mb-4">
-              {[
-                ["perf", "PERFORMANCE"],
-                ["arch", "ARCHITECTURE"],
-                ["stack", "INTEGRATION"],
-              ].map(([key, label]) => (
-                <button
-                  key={key}
-                  type="button"
-                  className={`mono text-[9px] py-1.5 px-2 rounded-xs border transition-all cursor-pointer ${
-                    activeTab === key
-                      ? "bg-[var(--acid)] text-black border-[var(--acid)] font-bold"
-                      : "bg-transparent text-[var(--muted)] border-[var(--line)] hover:text-[var(--ink)]"
-                  }`}
-                  onClick={() => {
-                    playMechanicalSound(soundOn, 200);
-                    setActiveTab(key as "perf" | "arch" | "stack");
-                  }}
-                >
-                  {label}
-                </button>
-              ))}
+            <div className="my-auto py-3 bg-[var(--surface-2)] border border-[var(--line)] rounded-xs p-4 space-y-3 z-10 relative">
+              <div className="flex justify-between items-center border-b border-[var(--line)] pb-2">
+                <span className="mono text-[9px] text-[var(--acid)] font-bold">TELEMETRY MATRIX</span>
+                <span className="mono text-[9px] text-[var(--muted)]">100/100 LIGHTHOUSE</span>
+              </div>
+              <div className="space-y-1.5 font-mono text-[10px]">
+                <div className="flex justify-between"><span>[FCP] FIRST PAINT:</span><span className="text-[var(--acid)]">0.4s</span></div>
+                <div className="flex justify-between"><span>[LCP] LARGEST PAINT:</span><span className="text-[var(--acid)]">0.8s</span></div>
+                <div className="flex justify-between"><span>[CLS] LAYOUT SHIFT:</span><span className="text-[var(--acid)]">0.00</span></div>
+              </div>
+              <div className="pt-2 border-t border-[var(--line)] flex justify-between items-center text-[9px] mono text-[var(--muted)]">
+                <span>SIMULATE LATENCY</span>
+                <span className="text-[var(--acid)]">{simulatedLoad}ms</span>
+              </div>
+              <input
+                type="range"
+                min="80"
+                max="450"
+                value={simulatedLoad}
+                onChange={(e) => setSimulatedLoad(Number(e.target.value))}
+                className="w-full accent-[var(--acid)] cursor-pointer"
+              />
             </div>
 
-            {/* Dynamic Interactive Panel Content */}
-            {activeTab === "perf" && (
-              <div className="space-y-4">
-                <div className="grid grid-cols-2 gap-3">
-                  <div className="bg-[var(--surface-2)] p-3 border border-[var(--line)] rounded-xs">
-                    <span className="mono text-[9px] text-[var(--muted)] block">LIGHTHOUSE SCORE</span>
-                    <span className="text-2xl font-bold font-sans text-[var(--acid)]">100/100</span>
-                  </div>
-                  <div className="bg-[var(--surface-2)] p-3 border border-[var(--line)] rounded-xs">
-                    <span className="mono text-[9px] text-[var(--muted)] block">AVG LOAD TIME</span>
-                    <span className="text-2xl font-bold font-sans text-[var(--ink)]">{simulatedLoad}ms</span>
-                  </div>
-                </div>
-
-                <div className="space-y-1.5">
-                  <div className="flex justify-between mono text-[10px]">
-                    <span className="text-[var(--muted)]">SIMULATE LATENCY:</span>
-                    <span className="text-[var(--acid)]">{simulatedLoad}ms</span>
-                  </div>
-                  <input
-                    type="range"
-                    min="80"
-                    max="450"
-                    value={simulatedLoad}
-                    onChange={(e) => setSimulatedLoad(Number(e.target.value))}
-                    className="w-full accent-[var(--acid)] cursor-pointer"
-                  />
-                </div>
-
-                <div className="mono text-[9px] text-[var(--muted)] space-y-1 pt-2 border-t border-[var(--line)]">
-                  <div className="flex justify-between"><span>[FCP] FIRST CONTENTFUL PAINT:</span><span className="text-[var(--ink)]">0.4s</span></div>
-                  <div className="flex justify-between"><span>[LCP] LARGEST CONTENTFUL PAINT:</span><span className="text-[var(--ink)]">0.8s</span></div>
-                  <div className="flex justify-between"><span>[CLS] CUMULATIVE LAYOUT SHIFT:</span><span className="text-[var(--ink)]">0.00</span></div>
-                </div>
-              </div>
-            )}
-
-            {activeTab === "arch" && (
-              <div className="space-y-3 font-mono text-[10px]">
-                <div className="p-2.5 bg-[var(--surface-2)] border border-[var(--line)] rounded-xs flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <Globe size={14} className="text-[var(--acid)]" />
-                    <span>EDGE CDN / GLOBAL ROUTING</span>
-                  </div>
-                  <span className="text-[var(--acid)]">ACTIVE</span>
-                </div>
-                <div className="p-2.5 bg-[var(--surface-2)] border border-[var(--line)] rounded-xs flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <ShieldCheck size={14} className="text-[var(--acid)]" />
-                    <span>SSL HARDENING &amp; WAF</span>
-                  </div>
-                  <span className="text-[var(--acid)]">SECURED</span>
-                </div>
-                <div className="p-2.5 bg-[var(--surface-2)] border border-[var(--line)] rounded-xs flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <Smartphone size={14} className="text-[var(--acid)]" />
-                    <span>MOBILE TOUCH OPTIMIZATION</span>
-                  </div>
-                  <span className="text-[var(--acid)]">100% RESPONSIVE</span>
-                </div>
-              </div>
-            )}
-
-            {activeTab === "stack" && (
-              <div className="space-y-2">
-                <div className="mono text-[9px] text-[var(--muted)] mb-2">SUPPORTED PLATFORM ENGINES:</div>
-                <div className="grid grid-cols-2 gap-2 font-mono text-[10px]">
-                  {["Shopify Plus", "WordPress / Woo", "Webflow Studio", "Custom Next.js", "React & Node", "Python / FastAPI"].map((stack) => (
-                    <div key={stack} className="p-2 bg-[var(--surface-2)] border border-[var(--line)] rounded-xs flex items-center gap-1.5">
-                      <Check size={12} className="text-[var(--acid)]" />
-                      <span>{stack}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            <div className="mt-4 pt-3 border-t border-[var(--line)] flex justify-between items-center mono text-[9px] text-[var(--muted)]">
-              <span>EST. 2019 / FULL-STACK</span>
-              <span className="text-[var(--acid)]">SYSTEM OK</span>
+            <div className="hero-counter mono">
+              <span>001 — 007</span>
+              <span>DISCIPLINES / nominal</span>
             </div>
+          </aside>
+
+          <div className="platform-strip">
+            <span>99+ LIGHTHOUSE TARGET</span>
+            <span>100% RESPONSIVE CRAFT</span>
+            <span>7 SUB-DISCIPLINES</span>
+            <span>0 UNNECESSARY BLOAT</span>
+            <span>SHOPIFY / WORDPRESS / WEBFLOW / NEXT.JS</span>
           </div>
         </section>
 
-        {/* HERO STAT STRIP */}
-        <div className="platform-strip">
-          <span>99+ LIGHTHOUSE TARGET</span>
-          <span>100% RESPONSIVE CRAFT</span>
-          <span>7 SUB-DISCIPLINES</span>
-          <span>0 UNNECESSARY BLOAT</span>
-          <span>SHOPIFY / WORDPRESS / WEBFLOW / NEXT.JS</span>
-        </div>
-
         {/* 002 / 7 SUB-DISCIPLINES SHOWCASE */}
-        <section id="disciplines" className="section-grid py-16 md:py-24 border-b border-[var(--line)]">
+        <section id="disciplines" className="about-section section-grid">
           <div className="mono section-index">002 / SUB-DISCIPLINES</div>
-          
-          <div className="col-span-full mb-8">
-            <h2 className="text-3xl md:text-5xl font-sans font-medium tracking-tight">
-              Website Development &amp; Management <em>Capabilities.</em>
-            </h2>
-            <p className="text-sm md:text-base text-[var(--muted)] max-w-2xl mt-2">
-              Select any sub-discipline below to inspect specific layout architectures, common component structures, target use cases, and included feature sets.
-            </p>
-          </div>
+          <div className="about-content">
+            <h2>7 Website Development<br />&amp; Management <em>Disciplines.</em></h2>
+            <div className="about-intro-text">
+              <p>Select any discipline below to view target use cases, common layouts, key integrations, and recommended technology stacks.</p>
+            </div>
 
-          {/* Sub-discipline Interactive Selector Pills */}
-          <div className="col-span-full flex flex-wrap gap-2 mb-10 border-b border-[var(--line)] pb-6">
-            {serviceItems.map((item) => {
-              const isActive = item.id === activeItem;
-              return (
+            {/* Sub-discipline Pill Selector */}
+            <div className="flex flex-wrap gap-2 my-6 pb-4 border-b border-[var(--line)]">
+              {serviceItems.map((item) => (
                 <button
                   key={item.id}
                   type="button"
                   className={`mono text-xs py-2 px-3 rounded-xs border transition-all cursor-pointer flex items-center gap-2 ${
-                    isActive
-                      ? "bg-[var(--acid)] text-black border-[var(--acid)] font-bold shadow-md"
-                      : "bg-transparent text-[var(--muted)] border-[var(--line)] hover:border-[var(--ink)] hover:text-[var(--ink)]"
+                    item.id === activeItem
+                      ? "bg-[var(--acid)] text-black border-[var(--acid)] font-bold"
+                      : "bg-transparent text-[var(--muted)] border-[var(--line)] hover:text-[var(--ink)]"
                   }`}
                   onClick={() => {
                     playMechanicalSound(soundOn, 210);
@@ -474,125 +350,80 @@ export default function WebsiteDevelopmentPage() {
                   <span className="text-[10px] opacity-70">{item.no}</span>
                   <span>{item.name.toUpperCase()}</span>
                 </button>
-              );
-            })}
-          </div>
-
-          {/* Selected Discipline Detailed Inspector Card */}
-          <div className="col-span-full bg-[var(--surface)] border border-[var(--line)] rounded-md p-6 md:p-10 shadow-2xl relative">
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[var(--line)] pb-6 mb-8">
-              <div>
-                <span className="mono text-xs text-[var(--acid)] font-bold tracking-widest block mb-1">
-                  // DISCIPLINE {selectedService.no} OF 07 — {selectedService.tagline.toUpperCase()}
-                </span>
-                <h3 className="text-2xl md:text-4xl font-sans font-medium tracking-tight text-[var(--ink)]">
-                  {selectedService.name}
-                </h3>
-              </div>
-
-              <a
-                href="/#contact"
-                className="arrow-link shrink-0 self-start md:self-auto"
-                onMouseEnter={() => playMechanicalSound(soundOn, 280)}
-              >
-                Inquire For This Build <ArrowUpRight size={17} />
-              </a>
-            </div>
-
-            <p className="text-base text-[var(--muted)] max-w-3xl leading-relaxed mb-8">
-              {selectedService.description}
-            </p>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 pt-4 border-t border-[var(--line)]">
-              {/* Col 1: Suitable For */}
-              <div className="space-y-3">
-                <div className="mono text-xs text-[var(--ink)] font-bold flex items-center gap-2">
-                  <Layout size={14} className="text-[var(--acid)]" />
-                  <span>SUITABLE USE CASES</span>
-                </div>
-                <p className="text-xs text-[var(--muted)] leading-relaxed">
-                  {selectedService.suitableFor}
-                </p>
-              </div>
-
-              {/* Col 2: Common Pages / Components */}
-              <div className="space-y-3">
-                <div className="mono text-xs text-[var(--ink)] font-bold flex items-center gap-2">
-                  <Layers size={14} className="text-[var(--acid)]" />
-                  <span>COMMON LAYOUT &amp; PAGES</span>
-                </div>
-                <p className="text-xs text-[var(--muted)] leading-relaxed">
-                  {selectedService.commonPages}
-                </p>
-              </div>
-
-              {/* Col 3: Key Features */}
-              <div className="space-y-3">
-                <div className="mono text-xs text-[var(--ink)] font-bold flex items-center gap-2">
-                  <Code2 size={14} className="text-[var(--acid)]" />
-                  <span>KEY INTEGRATIONS &amp; FEATURES</span>
-                </div>
-                <ul className="space-y-1.5">
-                  {selectedService.features.map((feat) => (
-                    <li key={feat} className="text-xs text-[var(--muted)] flex items-start gap-2">
-                      <Check size={13} className="text-[var(--acid)] shrink-0 mt-0.5" />
-                      <span>{feat}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-
-            {/* Tech Stack Pills */}
-            <div className="mt-8 pt-6 border-t border-[var(--line)] flex flex-wrap items-center gap-3">
-              <span className="mono text-[10px] text-[var(--muted)] uppercase">RECOMMENDED STACK:</span>
-              {selectedService.techStack.map((tech) => (
-                <span
-                  key={tech}
-                  className="mono text-[10px] px-2.5 py-1 bg-[var(--surface-2)] border border-[var(--line)] rounded-xs text-[var(--ink)]"
-                >
-                  {tech}
-                </span>
               ))}
+            </div>
+
+            {/* Selected Discipline Inspector Card */}
+            <div className="bg-[var(--surface-2)] border border-[var(--line)] rounded-md p-6 md:p-8 space-y-6">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[var(--line)] pb-4">
+                <div>
+                  <span className="mono text-[10px] text-[var(--acid)] font-bold block mb-1">
+                    // DISCIPLINE {selectedService.no} OF 07 — {selectedService.tagline.toUpperCase()}
+                  </span>
+                  <h3 className="text-2xl font-sans font-medium text-[var(--ink)]">
+                    {selectedService.name}
+                  </h3>
+                </div>
+                <Link href="/#contact" className="arrow-link text-xs shrink-0 self-start sm:self-auto">
+                  Inquire For This Build <ArrowUpRight size={15} />
+                </Link>
+              </div>
+
+              <p className="text-sm text-[var(--muted)] leading-relaxed">
+                {selectedService.description}
+              </p>
+
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-4 border-t border-[var(--line)]">
+                <div>
+                  <h4 className="mono text-xs text-[var(--ink)] font-bold mb-2">// SUITABLE USE CASES</h4>
+                  <p className="text-xs text-[var(--muted)] leading-relaxed">{selectedService.suitableFor}</p>
+                </div>
+                <div>
+                  <h4 className="mono text-xs text-[var(--ink)] font-bold mb-2">// COMMON LAYOUT &amp; PAGES</h4>
+                  <p className="text-xs text-[var(--muted)] leading-relaxed">{selectedService.commonPages}</p>
+                </div>
+                <div>
+                  <h4 className="mono text-xs text-[var(--ink)] font-bold mb-2">// KEY FEATURES</h4>
+                  <ul className="space-y-1">
+                    {selectedService.features.map((feat) => (
+                      <li key={feat} className="text-xs text-[var(--muted)] flex items-start gap-1.5">
+                        <Check size={12} className="text-[var(--acid)] shrink-0 mt-0.5" />
+                        <span>{feat}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+
+              <div className="pt-4 border-t border-[var(--line)] flex flex-wrap items-center gap-2">
+                <span className="mono text-[10px] text-[var(--muted)] uppercase">RECOMMENDED STACK:</span>
+                {selectedService.techStack.map((tech) => (
+                  <span key={tech} className="mono text-[10px] px-2 py-0.5 bg-[var(--surface)] border border-[var(--line)] rounded-xs text-[var(--ink)]">
+                    {tech}
+                  </span>
+                ))}
+              </div>
             </div>
           </div>
         </section>
 
         {/* 003 / ALL 7 DISCIPLINES GRID */}
-        <section className="section-grid py-16 md:py-24 border-b border-[var(--line)]">
-          <div className="mono section-index">003 / FULL DISCIPLINE MATRIX</div>
-          
-          <div className="col-span-full mb-10">
-            <h2 className="text-3xl md:text-5xl font-sans font-medium tracking-tight">
-              All 7 Development &amp; Management <em>Disciplines.</em>
-            </h2>
-          </div>
-
-          <div className="col-span-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {serviceItems.map((item) => (
-              <div
-                key={item.id}
-                className="bg-[var(--surface)] border border-[var(--line)] hover:border-[var(--acid)] rounded-md p-6 transition-all group flex flex-col justify-between"
-              >
-                <div>
-                  <div className="flex items-center justify-between mb-4">
-                    <span className="mono text-xs text-[var(--acid)] font-bold">{item.no}</span>
-                    <span className="mono text-[9px] text-[var(--muted)] uppercase px-2 py-0.5 bg-[var(--surface-2)] rounded-xs border border-[var(--line)]">
-                      SPECIFICATION
-                    </span>
+        <section className="about-section section-grid">
+          <div className="mono section-index">003 / MATRIX</div>
+          <div className="about-content">
+            <h2>All 7 Development<br />&amp; Management <em>Disciplines.</em></h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+              {serviceItems.map((item) => (
+                <div key={item.id} className="bg-[var(--surface)] border border-[var(--line)] hover:border-[var(--acid)] p-6 rounded-md transition-all flex flex-col justify-between">
+                  <div>
+                    <div className="flex items-center justify-between mb-3">
+                      <span className="mono text-xs text-[var(--acid)] font-bold">{item.no}</span>
+                      <span className="mono text-[9px] text-[var(--muted)] uppercase px-2 py-0.5 bg-[var(--surface-2)] border border-[var(--line)]">SPEC</span>
+                    </div>
+                    <h3 className="text-lg font-sans font-medium text-[var(--ink)] mb-2">{item.name}</h3>
+                    <p className="text-xs text-[var(--muted)] leading-relaxed mb-4">{item.description}</p>
                   </div>
-
-                  <h3 className="text-xl font-sans font-medium text-[var(--ink)] group-hover:text-[var(--acid)] transition-colors mb-2">
-                    {item.name}
-                  </h3>
-
-                  <p className="text-xs text-[var(--muted)] line-clamp-3 leading-relaxed mb-6">
-                    {item.description}
-                  </p>
-                </div>
-
-                <div>
-                  <div className="pt-4 border-t border-[var(--line)] flex items-center justify-between">
+                  <div className="pt-3 border-t border-[var(--line)] flex items-center justify-between">
                     <button
                       type="button"
                       className="mono text-[10px] text-[var(--acid)] hover:underline cursor-pointer flex items-center gap-1"
@@ -605,70 +436,35 @@ export default function WebsiteDevelopmentPage() {
                       <span>INSPECT DETAILS</span>
                       <Plus size={12} />
                     </button>
-                    <a href="/#contact" className="mono text-[10px] text-[var(--muted)] hover:text-[var(--ink)] transition-colors">
-                      BUILD THIS →
-                    </a>
+                    <Link href="/#contact" className="mono text-[10px] text-[var(--muted)] hover:text-[var(--ink)]">BUILD THIS →</Link>
                   </div>
                 </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
         </section>
 
         {/* 004 / 5-STEP STANDARD DEV PIPELINE */}
-        <section className="section-grid py-16 md:py-24 border-b border-[var(--line)]">
-          <div className="mono section-index">004 / OPERATING SYSTEM</div>
-          
-          <div className="col-span-full mb-12">
-            <h2 className="text-3xl md:text-5xl font-sans font-medium tracking-tight">
-              5-Step Web Engineering <em>Pipeline.</em>
-            </h2>
-            <p className="text-sm md:text-base text-[var(--muted)] max-w-2xl mt-2">
-              Every website project follows our instrument-calibrated pipeline to safeguard load speed, SEO integrity, mobile responsiveness, and clean code delivery.
-            </p>
-          </div>
-
-          <div className="col-span-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-            {[
-              ["01", "BLUEPRINTING & SPECS", "Gathering business goals, sitemap architecture, content requirements, and platform selection."],
-              ["02", "LAYOUT CALIBRATION", "Crafting responsive UI layouts, Swiss typography hierarchy, and interactive component specs."],
-              ["03", "CODE ENGINEERING", "Clean frontend & backend development using modern frameworks, semantic HTML, and accessibility standards."],
-              ["04", "SPEED & SEO TUNING", "Lighthouse optimization, asset compression, 301 redirects, and cross-browser testing."],
-              ["05", "DEPLOYMENT & SLA", "Domain DNS mapping, SSL installation, edge caching setup, and ongoing technical maintenance."],
-            ].map(([num, title, desc]) => (
-              <div key={num} className="bg-[var(--surface)] border border-[var(--line)] p-5 rounded-xs flex flex-col justify-between">
-                <div>
-                  <span className="mono text-xs text-[var(--acid)] font-bold block mb-3">{num}</span>
-                  <h4 className="font-mono text-xs font-bold text-[var(--ink)] mb-2">{title}</h4>
-                  <p className="text-xs text-[var(--muted)] leading-relaxed">{desc}</p>
+        <section className="about-section section-grid">
+          <div className="mono section-index">004 / PIPELINE</div>
+          <div className="about-content">
+            <h2>5-Step Web Engineering<br /><em>Pipeline.</em></h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mt-6">
+              {[
+                ["01", "BLUEPRINTING", "Business goals, sitemap architecture, content requirements, and platform selection."],
+                ["02", "CALIBRATION", "Responsive UI layouts, Swiss typography hierarchy, and component specs."],
+                ["03", "ENGINEERING", "Clean frontend & backend development using modern frameworks and standards."],
+                ["04", "SPEED & SEO", "Lighthouse optimization, asset compression, 301 redirects, and testing."],
+                ["05", "DEPLOYMENT", "Domain DNS mapping, SSL installation, edge caching setup, and maintenance."],
+              ].map(([num, title, desc]) => (
+                <div key={num} className="bg-[var(--surface)] border border-[var(--line)] p-4 rounded-xs flex flex-col justify-between">
+                  <div>
+                    <span className="mono text-xs text-[var(--acid)] font-bold block mb-2">{num}</span>
+                    <h4 className="font-mono text-xs font-bold text-[var(--ink)] mb-1">{title}</h4>
+                    <p className="text-xs text-[var(--muted)] leading-relaxed">{desc}</p>
+                  </div>
                 </div>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* 005 / INTAKE ESTIMATOR CTA */}
-        <section className="section-grid py-16 md:py-24">
-          <div className="mono section-index">005 / READY TO BUILD</div>
-          
-          <div className="col-span-full bg-[var(--surface)] border border-[var(--line)] rounded-md p-8 md:p-14 flex flex-col md:flex-row items-center justify-between gap-8 text-center md:text-left shadow-2xl">
-            <div className="space-y-3 max-w-2xl">
-              <span className="mono text-xs text-[var(--acid)] font-bold tracking-widest block">
-                [PROJECT INTAKE OPEN FOR Q3/Q4]
-              </span>
-              <h2 className="text-3xl md:text-5xl font-sans font-medium tracking-tight text-[var(--ink)]">
-                Ready to Build Your <em>Website?</em>
-              </h2>
-              <p className="text-sm md:text-base text-[var(--muted)] leading-relaxed">
-                Submit your website requirements through our step-by-step telemetry estimator. We will analyze your specifications and respond with an exact project proposal within 2 working days.
-              </p>
-            </div>
-
-            <div className="shrink-0 flex flex-col items-center md:items-end gap-3">
-              <a href="/#contact" className="arrow-link text-base" onMouseEnter={() => playMechanicalSound(soundOn, 280)}>
-                Launch Intake Estimator <ArrowUpRight size={20} />
-              </a>
-              <span className="mono text-[10px] text-[var(--muted)]">RESPONSE TIME: &lt; 48 HOURS</span>
+              ))}
             </div>
           </div>
         </section>
