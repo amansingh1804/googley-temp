@@ -21,7 +21,6 @@ import { FormEvent, useEffect, useMemo, useState } from "react";
 import { FlipDiskMatrix } from "../components/FlipDiskMatrix";
 import { CarouselStacked } from "../components/CarouselStacked";
 import { Turntable } from "../components/Turntable";
-import { ScrollLine } from "../components/ScrollLine";
 
 type Category = "All" | "Landing Pages" | "Business Websites" | "E-Commerce" | "Portfolios" | "Custom";
 
@@ -596,7 +595,6 @@ export default function Home() {
 
   return (
     <div className={`googly-shell relative ${isLight ? "light-mode" : "dark-mode dark"}`}>
-      <ScrollLine />
       <div className="utility-rail">
         <span>G/{activeSection}</span>
         <span>WEBSITE DEV &amp; CRO STUDIO</span>
