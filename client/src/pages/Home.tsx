@@ -612,9 +612,9 @@ export default function Home() {
           <a href="#about">[01. ABOUT]</a>
           <a href="#work">[02. WORK]</a>
           <a href="#services">[03. SERVICES]</a>
+          <Link href="/website-development-management" className="text-[var(--acid)] font-bold">[DEV &amp; MGMT PAGE]</Link>
           <a href="#process">[04. PROCESS]</a>
-          <a href="#faq">[05. FAQ]</a>
-          <a href="#contact">[06. CONTACT]</a>
+          <a href="#contact">[05. ESTIMATOR]</a>
         </nav>
         <div className="utility-controls">
           <button className="utility-button hide-mobile" onClick={toggleTheme} aria-label="Toggle color theme">
@@ -636,7 +636,12 @@ export default function Home() {
             <h1>We turn ambitious<br /><em>designs</em> into resilient,<br />hyper-fast web experiences.</h1>
             <div className="hero-bottom">
               <p>Googly is a team of developers and digital creators specializing in custom website development, e-commerce storefronts, landing pages, and Conversion Rate Optimization (CRO).</p>
-              <a className="arrow-link" href="#contact" onMouseEnter={() => playMechanicalSound(soundOn, 280)}>Get a Project Estimate <ArrowUpRight size={19} /></a>
+              <div className="flex flex-wrap items-center gap-4">
+                <a className="arrow-link" href="#contact" onMouseEnter={() => playMechanicalSound(soundOn, 280)}>Get a Project Estimate <ArrowUpRight size={19} /></a>
+                <Link href="/website-development-management" className="mono text-xs text-[var(--acid)] hover:underline inline-flex items-center gap-1 font-bold border-b border-[var(--acid)]/40 pb-0.5" onClick={() => playMechanicalSound(soundOn, 220)}>
+                  <span>[WEBSITE DEV &amp; MGMT PAGE →]</span>
+                </Link>
+              </div>
             </div>
           </div>
           <aside className="hero-side relative overflow-hidden">
@@ -801,14 +806,14 @@ export default function Home() {
           <div className="service-intro">
             <h2>Services &amp;<br /><em>Platforms.</em></h2>
             <p>Our core engineering capabilities span Website Development &amp; Management and Conversion Rate Optimization (CRO). Select a category and expand any item to view detailed specifications.</p>
-            <div className="pt-2">
+            <div className="pt-3">
               <Link
                 href="/website-development-management"
-                className="mono text-xs text-[var(--acid)] hover:underline inline-flex items-center gap-1.5 font-bold border-b border-[var(--acid)]/40 pb-0.5"
+                className="arrow-link text-xs font-bold uppercase inline-flex items-center gap-2"
                 onClick={() => playMechanicalSound(soundOn, 220)}
               >
-                <span>[OPEN DEDICATED WEBSITE DEV &amp; MANAGEMENT PAGE]</span>
-                <ArrowUpRight size={14} />
+                <span>Explore Dedicated Website Dev &amp; Management Page</span>
+                <ArrowUpRight size={16} />
               </Link>
             </div>
           </div>
