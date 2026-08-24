@@ -24,6 +24,7 @@ import {
   X,
 } from "lucide-react";
 import { FlipDiskMatrix } from "../components/FlipDiskMatrix";
+import { GooglyTetris } from "../components/GooglyTetris";
 
 function playMechanicalSound(soundOn: boolean, pitch: number = 220) {
   if (!soundOn) return;
@@ -530,40 +531,20 @@ export default function WebsiteDevelopmentPage() {
             </div>
           </div>
 
-          {/* SIDEBAR TELEMETRY SIMULATOR */}
-          <aside className="hero-side relative overflow-hidden">
+          {/* SIDEBAR GOOGLY TETRIS GAME */}
+          <aside className="hero-side relative overflow-hidden flex flex-col justify-between py-2">
             <div className="hero-signal">
               <span className="hero-signal-dot" />
-              <span className="mono">WEBSITE.ENGINE<br />SPECIFICATION</span>
+              <span className="mono">GOOGLY.STUDIO<br />TETRIS ENGINE</span>
             </div>
 
-            <div className="my-auto py-3 bg-[var(--surface-2)] border border-[var(--line)] rounded-xs p-4 space-y-3 z-10 relative">
-              <div className="flex justify-between items-center border-b border-[var(--line)] pb-2">
-                <span className="mono text-[9px] text-[var(--acid)] font-bold">TELEMETRY MATRIX</span>
-                <span className="mono text-[9px] text-[var(--muted)]">100/100 LIGHTHOUSE</span>
-              </div>
-              <div className="space-y-1.5 font-mono text-[10px]">
-                <div className="flex justify-between"><span>[FCP] FIRST PAINT:</span><span className="text-[var(--acid)]">0.4s</span></div>
-                <div className="flex justify-between"><span>[LCP] LARGEST PAINT:</span><span className="text-[var(--acid)]">0.8s</span></div>
-                <div className="flex justify-between"><span>[CLS] LAYOUT SHIFT:</span><span className="text-[var(--acid)]">0.00</span></div>
-              </div>
-              <div className="pt-2 border-t border-[var(--line)] flex justify-between items-center text-[9px] mono text-[var(--muted)]">
-                <span>SIMULATE LATENCY</span>
-                <span className="text-[var(--acid)]">{simulatedLoad}ms</span>
-              </div>
-              <input
-                type="range"
-                min="80"
-                max="450"
-                value={simulatedLoad}
-                onChange={(e) => setSimulatedLoad(Number(e.target.value))}
-                className="w-full accent-[var(--acid)] cursor-pointer"
-              />
+            <div className="my-auto py-1 z-10 relative">
+              <GooglyTetris soundEnabled={soundOn} />
             </div>
 
             <div className="hero-counter mono">
               <span>001 — 008</span>
-              <span>PROJECTS / nominal</span>
+              <span>GAME / nominal</span>
             </div>
           </aside>
 
