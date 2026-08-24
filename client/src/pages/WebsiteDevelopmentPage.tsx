@@ -398,6 +398,8 @@ export default function WebsiteDevelopmentPage() {
   const [servicesDropdownOpen, setServicesDropdownOpen] = useState(false);
   const [copied, setCopied] = useState(false);
 
+  const [activeSection, setActiveSection] = useState("hero");
+
   useEffect(() => {
     const updateTime = () => {
       const now = new Date();
@@ -413,6 +415,23 @@ export default function WebsiteDevelopmentPage() {
     updateTime();
     const interval = setInterval(updateTime, 1000);
     return () => clearInterval(interval);
+  }, []);
+
+  useEffect(() => {
+    const sections = document.querySelectorAll("section[id]");
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveSection(entry.target.id);
+          }
+        });
+      },
+      { threshold: 0.25 }
+    );
+
+    sections.forEach((s) => observer.observe(s));
+    return () => observer.disconnect();
   }, []);
 
   const toggleTheme = () => {
@@ -474,10 +493,10 @@ export default function WebsiteDevelopmentPage() {
     <div className={`googly-shell relative ${isLight ? "light-mode" : "dark-mode dark"}`}>
       {/* Utility Rail */}
       <div className="utility-rail">
-        <span>G/003.1</span>
+        <span>G/{activeSection}</span>
         <span>WEBSITE DEV &amp; MANAGEMENT</span>
         <span className="rail-status-center">LOCAL / {time || "--:--:--"}</span>
-        <span className="rail-scroll-indicator">CORE CAPABILITY</span>
+        <span className="rail-scroll-indicator">SCROLL TO CALIBRATE</span>
       </div>
 
       {/* Topbar Navigation */}
@@ -711,7 +730,7 @@ export default function WebsiteDevelopmentPage() {
         </section>
 
         {/* 004 / ALL 7 DISCIPLINES EXPANDABLE MATRIX */}
-        <section className="about-section section-grid">
+        <section id="matrix" className="about-section section-grid">
           <div className="mono section-index">004 / MATRIX</div>
           <div className="spec-content space-y-4">
             <h2>All 7 Development<br />&amp; Management <em>Disciplines.</em></h2>
