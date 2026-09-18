@@ -25,6 +25,7 @@ import {
 } from "lucide-react";
 import { FlipDiskMatrix } from "../components/FlipDiskMatrix";
 import { GooglyTetris } from "../components/GooglyTetris";
+import { GooglyRobotCanvas } from "../components/Robot";
 
 function playMechanicalSound(soundOn: boolean, pitch: number = 220) {
   if (!soundOn) return;
@@ -490,10 +491,13 @@ export default function WebsiteDevelopmentPage() {
   };
 
   return (
-    <div className={`googly-shell relative ${isLight ? "light-mode" : "dark-mode dark"}`}>
+    <div 
+      className={`googly-shell relative ${isLight ? "light-mode" : "dark-mode dark"}`}
+      style={{ "--acid": isLight ? "#2563eb" : "#3b82f6" } as React.CSSProperties}
+    >
       {/* Utility Rail */}
       <div className="utility-rail">
-        <span>G/{activeSection}</span>
+        <span>G/{activeSection.toUpperCase()}</span>
         <span>WEBSITE DEV &amp; MANAGEMENT</span>
         <span className="rail-status-center">LOCAL / {time || "--:--:--"}</span>
         <span className="rail-scroll-indicator">SCROLL TO CALIBRATE</span>
@@ -507,11 +511,14 @@ export default function WebsiteDevelopmentPage() {
         </Link>
 
         <nav className="main-nav hide-tablet" aria-label="Primary navigation">
+          <Link href="/" onClick={() => playMechanicalSound(soundOn, 140)}>[00. HOME]</Link>
           <a href="/#about" onClick={() => playMechanicalSound(soundOn, 140)}>[01. ABOUT]</a>
           <a href="#work" onClick={() => playMechanicalSound(soundOn, 140)}>[02. WORK]</a>
           <a href="#disciplines" className="text-[var(--acid)] font-bold" onClick={() => playMechanicalSound(soundOn, 140)}>[03. DISCIPLINES]</a>
           <a href="#pipeline" onClick={() => playMechanicalSound(soundOn, 140)}>[04. PIPELINE]</a>
           <a href="#estimator" onClick={() => playMechanicalSound(soundOn, 140)}>[05. ESTIMATOR]</a>
+          <Link href="/about" className="text-[var(--acid)] font-bold" onClick={() => playMechanicalSound(soundOn, 140)}>[ABOUT ME]</Link>
+          <Link href="/website-development-management" className="text-[var(--acid)] font-bold" onClick={() => playMechanicalSound(soundOn, 140)}>[WEBSITE DEV]</Link>
         </nav>
 
         <div className="utility-controls">
@@ -585,7 +592,9 @@ export default function WebsiteDevelopmentPage() {
                 CALIBRATE
               </span>
             </div>
-            <FlipDiskMatrix />
+            <div className="w-full h-[250px] md:h-[350px] relative pointer-events-auto cursor-pointer">
+              <GooglyRobotCanvas />
+            </div>
           </div>
         </section>
 
@@ -645,7 +654,7 @@ export default function WebsiteDevelopmentPage() {
         {/* 003 / 7 SUB-DISCIPLINES SHOWCASE */}
         <section id="disciplines" className="about-section section-grid">
           <div className="mono section-index">003 / SUB-DISCIPLINES</div>
-          <div className="spec-content space-y-6">
+          <div className="spec-content space-y-6 min-w-0">
             <div>
               <h2>7 Website Development<br />&amp; Management <em>Disciplines.</em></h2>
               <p className="text-sm text-[var(--muted)] max-w-3xl mt-2">
@@ -654,12 +663,12 @@ export default function WebsiteDevelopmentPage() {
             </div>
 
             {/* Sub-discipline Pill Selector - Full Width */}
-            <div className="flex flex-wrap gap-2 py-3 border-b border-[var(--line)] border-t">
+            <div className="flex flex-nowrap sm:flex-wrap gap-2 py-3 border-b border-[var(--line)] border-t overflow-x-auto scrollbar-none">
               {serviceItems.map((item) => (
                 <button
                   key={item.id}
                   type="button"
-                  className={`mono text-xs py-2 px-3 rounded-xs border transition-all cursor-pointer flex items-center gap-2 ${
+                  className={`mono text-xs py-2 px-3 rounded-xs border transition-all cursor-pointer flex items-center gap-2 whitespace-nowrap ${
                     item.id === activeItem
                       ? "bg-[var(--acid)] text-black border-[var(--acid)] font-bold shadow-md"
                       : "bg-transparent text-[var(--muted)] border-[var(--line)] hover:text-[var(--ink)]"
@@ -732,7 +741,7 @@ export default function WebsiteDevelopmentPage() {
         {/* 004 / ALL 7 DISCIPLINES EXPANDABLE MATRIX */}
         <section id="matrix" className="about-section section-grid">
           <div className="mono section-index">004 / MATRIX</div>
-          <div className="spec-content space-y-4">
+          <div className="spec-content space-y-4 min-w-0">
             <h2>All 7 Development<br />&amp; Management <em>Disciplines.</em></h2>
             <div className="space-y-3 mt-6">
               {serviceItems.map((item) => {
@@ -1106,9 +1115,18 @@ export default function WebsiteDevelopmentPage() {
             <a href="#disciplines" onClick={() => setMenuOpen(false)}>
               <span className="mono">03</span> DISCIPLINES <ArrowUpRight size={22} />
             </a>
-            <a href="#estimator" onClick={() => setMenuOpen(false)}>
-              <span className="mono">04</span> ESTIMATOR <ArrowUpRight size={22} />
+            <a href="#pipeline" onClick={() => setMenuOpen(false)}>
+              <span className="mono">04</span> PIPELINE <ArrowUpRight size={22} />
             </a>
+            <a href="#estimator" onClick={() => setMenuOpen(false)}>
+              <span className="mono">05</span> ESTIMATOR <ArrowUpRight size={22} />
+            </a>
+            <Link href="/about" onClick={() => setMenuOpen(false)}>
+              <span className="mono">06</span> ABOUT ME <ArrowUpRight size={22} />
+            </Link>
+            <Link href="/website-development-management" onClick={() => setMenuOpen(false)}>
+              <span className="mono">07</span> WEBSITE DEV <ArrowUpRight size={22} />
+            </Link>
           </nav>
         </div>
       )}

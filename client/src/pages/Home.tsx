@@ -597,7 +597,7 @@ export default function Home() {
   return (
     <div className={`googly-shell relative ${isLight ? "light-mode" : "dark-mode dark"}`}>
       <div className="utility-rail">
-        <span>G/{activeSection}</span>
+        <span>G/{activeSection.toUpperCase()}</span>
         <span>WEBSITE DEV &amp; CRO STUDIO</span>
         <span className="rail-status-center">LOCAL / {time || "--:--:--"}</span>
         <span className="rail-scroll-indicator">SCROLL TO CALIBRATE</span>
@@ -609,12 +609,13 @@ export default function Home() {
           <span>GOOGLY<sup>®</sup></span>
         </a>
         <nav className="main-nav hide-tablet" aria-label="Primary navigation">
-          <a href="#about">[01. ABOUT]</a>
+          <Link href="/">[00. HOME]</Link>
           <a href="#work">[02. WORK]</a>
           <a href="#services">[03. SERVICES]</a>
-          <Link href="/website-development-management" className="text-[var(--acid)] font-bold">[DEV &amp; MGMT PAGE]</Link>
           <a href="#process">[04. PROCESS]</a>
           <a href="#contact">[05. ESTIMATOR]</a>
+          <Link href="/about" className="text-[var(--acid)] font-bold">[ABOUT ME]</Link>
+          <Link href="/website-development-management" className="text-[var(--acid)] font-bold">[WEBSITE DEV]</Link>
         </nav>
         <div className="utility-controls">
           <button className="utility-button hide-mobile" onClick={toggleTheme} aria-label="Toggle color theme">
@@ -1402,6 +1403,16 @@ DESIGN READY: ${formData.designAvailability}`}
                 <ArrowUpRight size={22} />
               </a>
             ))}
+            <Link href="/about" onClick={() => setMenuOpen(false)}>
+              <span className="mono">07</span>
+              About Me
+              <ArrowUpRight size={22} />
+            </Link>
+            <Link href="/website-development-management" onClick={() => setMenuOpen(false)}>
+              <span className="mono">08</span>
+              Website Dev
+              <ArrowUpRight size={22} />
+            </Link>
           </nav>
           <div className="mobile-menu-actions">
             <button onClick={toggleTheme}>{isLight ? <Moon size={14} /> : <Sun size={14} />} THEME</button>

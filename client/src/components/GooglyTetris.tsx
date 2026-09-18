@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef, useCallback } from "react";
-import { Play, Pause, RotateCcw, ArrowLeft, ArrowRight, ArrowDown, ArrowUp, ArrowDownToLine } from "lucide-react";
+import { Play, Pause, RotateCcw, RotateCw, ArrowLeft, ArrowRight, ArrowDown, ArrowUp, ArrowDownToLine } from "lucide-react";
 
 // Googly Audio feedback generator
 function playTetrisSound(type: "move" | "rotate" | "clear" | "drop" | "gameover", soundOn: boolean = true) {
@@ -558,51 +558,72 @@ export function GooglyTetris({ soundEnabled = true }: GooglyTetrisProps) {
         </div>
       </div>
 
-      {/* On-Screen Touch / Click Gamepad Controls */}
-      <div className="mt-2 pt-2 border-t border-[var(--line)] grid grid-cols-5 gap-1">
-        <button
-          type="button"
-          aria-label="Move Left"
-          className="bg-[var(--surface)] hover:bg-[var(--surface-2)] border border-[var(--line)] active:bg-[var(--acid)] active:text-black py-1.5 flex items-center justify-center rounded-xs cursor-pointer text-[var(--ink)]"
-          onClick={moveLeft}
-        >
-          <ArrowLeft size={12} />
-        </button>
-        <button
-          type="button"
-          aria-label="Rotate"
-          className="bg-[var(--surface)] hover:bg-[var(--surface-2)] border border-[var(--line)] active:bg-[var(--acid)] active:text-black py-1.5 flex items-center justify-center rounded-xs cursor-pointer text-[var(--ink)]"
-          onClick={rotatePiece}
-        >
-          <ArrowUp size={12} />
-        </button>
-        <button
-          type="button"
-          aria-label="Move Right"
-          className="bg-[var(--surface)] hover:bg-[var(--surface-2)] border border-[var(--line)] active:bg-[var(--acid)] active:text-black py-1.5 flex items-center justify-center rounded-xs cursor-pointer text-[var(--ink)]"
-          onClick={moveRight}
-        >
-          <ArrowRight size={12} />
-        </button>
-        <button
-          type="button"
-          aria-label="Soft Drop"
-          className="bg-[var(--surface)] hover:bg-[var(--surface-2)] border border-[var(--line)] active:bg-[var(--acid)] active:text-black py-1.5 flex items-center justify-center rounded-xs cursor-pointer text-[var(--ink)]"
-          onClick={moveDown}
-        >
-          <ArrowDown size={12} />
-        </button>
-        <button
-          type="button"
-          aria-label="Hard Drop"
-          className="bg-[var(--acid)] text-black hover:opacity-90 py-1.5 flex items-center justify-center rounded-xs cursor-pointer font-bold"
-          onClick={hardDrop}
-        >
-          <ArrowDownToLine size={12} />
-        </button>
+      {/* On-Screen Touch / Click Console Gamepad Controls */}
+      <div className="mt-2.5 pt-2.5 border-t border-[var(--line)]">
+        <div className="grid grid-cols-5 gap-1.5">
+          {/* MOVE LEFT BUTTON - ELECTRIC CYAN ICON */}
+          <button
+            type="button"
+            aria-label="Move Left"
+            className="group bg-[var(--surface)] hover:bg-[var(--surface-2)] border border-[var(--line)] py-2 rounded-xs flex items-center justify-center cursor-pointer transition-all shadow-[0_2px_0_rgba(0,0,0,0.4)] active:translate-y-[1px] active:shadow-none select-none"
+            onClick={moveLeft}
+          >
+            <div className="text-[#38bdf8] drop-shadow-[0_0_6px_rgba(56,189,248,0.65)] group-hover:scale-115 transition-transform">
+              <ArrowLeft size={16} strokeWidth={2.5} />
+            </div>
+          </button>
+
+          {/* ROTATE BUTTON - NEON AMBER ICON */}
+          <button
+            type="button"
+            aria-label="Rotate"
+            className="group bg-[var(--surface)] hover:bg-[var(--surface-2)] border border-[var(--line)] py-2 rounded-xs flex items-center justify-center cursor-pointer transition-all shadow-[0_2px_0_rgba(0,0,0,0.4)] active:translate-y-[1px] active:shadow-none select-none"
+            onClick={rotatePiece}
+          >
+            <div className="text-[#facc15] drop-shadow-[0_0_6px_rgba(250,204,21,0.65)] group-hover:scale-115 group-hover:rotate-45 transition-transform">
+              <RotateCw size={16} strokeWidth={2.5} />
+            </div>
+          </button>
+
+          {/* MOVE RIGHT BUTTON - ELECTRIC CYAN ICON */}
+          <button
+            type="button"
+            aria-label="Move Right"
+            className="group bg-[var(--surface)] hover:bg-[var(--surface-2)] border border-[var(--line)] py-2 rounded-xs flex items-center justify-center cursor-pointer transition-all shadow-[0_2px_0_rgba(0,0,0,0.4)] active:translate-y-[1px] active:shadow-none select-none"
+            onClick={moveRight}
+          >
+            <div className="text-[#38bdf8] drop-shadow-[0_0_6px_rgba(56,189,248,0.65)] group-hover:scale-115 transition-transform">
+              <ArrowRight size={16} strokeWidth={2.5} />
+            </div>
+          </button>
+
+          {/* SOFT DROP BUTTON - EMBER ORANGE ICON */}
+          <button
+            type="button"
+            aria-label="Soft Drop"
+            className="group bg-[var(--surface)] hover:bg-[var(--surface-2)] border border-[var(--line)] py-2 rounded-xs flex items-center justify-center cursor-pointer transition-all shadow-[0_2px_0_rgba(0,0,0,0.4)] active:translate-y-[1px] active:shadow-none select-none"
+            onClick={moveDown}
+          >
+            <div className="text-[#fb923c] drop-shadow-[0_0_6px_rgba(251,146,60,0.65)] group-hover:scale-115 transition-transform">
+              <ArrowDown size={16} strokeWidth={2.5} />
+            </div>
+          </button>
+
+          {/* HARD DROP BUTTON - ACID LIME ICON */}
+          <button
+            type="button"
+            aria-label="Hard Drop"
+            className="group bg-[var(--surface)] hover:bg-[var(--surface-2)] border border-[var(--line)] py-2 rounded-xs flex items-center justify-center cursor-pointer transition-all shadow-[0_2px_0_rgba(0,0,0,0.4)] active:translate-y-[1px] active:shadow-none select-none"
+            onClick={hardDrop}
+          >
+            <div className="text-[#b6f64a] drop-shadow-[0_0_6px_rgba(182,246,74,0.7)] group-hover:scale-115 transition-transform">
+              <ArrowDownToLine size={16} strokeWidth={2.5} />
+            </div>
+          </button>
+        </div>
       </div>
 
-      <div className="mt-1 text-[8px] text-[var(--muted)] text-center tracking-wider uppercase">
+      <div className="mt-1.5 text-[8px] text-[var(--muted)] text-center tracking-wider uppercase select-none">
         KEYS: ← → MOVE / ↑ ROTATE / SPACE DROP
       </div>
     </div>

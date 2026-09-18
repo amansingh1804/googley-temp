@@ -6,12 +6,14 @@ import { Route, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import Home from "./pages/Home";
 import WebsiteDevelopmentPage from "./pages/WebsiteDevelopmentPage";
+import AboutMePage from "./pages/AboutMePage";
 
 function Router() {
   return (
     <Switch>
       <Route path="/" component={Home} />
       <Route path="/website-development-management" component={WebsiteDevelopmentPage} />
+      <Route path="/about" component={AboutMePage} />
       <Route path="/404" component={NotFound} />
       <Route component={NotFound} />
     </Switch>

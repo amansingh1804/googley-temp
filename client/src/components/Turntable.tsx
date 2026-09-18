@@ -264,16 +264,18 @@ export function Turntable({ soundEnabled = true }: TurntableProps) {
 
     // Pitch handle logic
     const BASE_SPIN_DURATION = 2.6;
-    const onPitchMouseDown = () => {
+    const onPitchMouseDown = (e: MouseEvent | TouchEvent) => {
       pitchDragging = true;
+      if (e.cancelable) e.preventDefault();
     };
     const onPitchMouseUp = () => {
       pitchDragging = false;
     };
-    const onPitchMouseMove = (e: MouseEvent) => {
+    const onPitchMouseMove = (e: MouseEvent | TouchEvent) => {
       if (!pitchDragging || !pitchTrack || !pitchHandle || !track || !platter) return;
       const rect = pitchTrack.getBoundingClientRect();
-      let pct = (e.clientY - rect.top) / rect.height;
+      const clientY = "touches" in e && e.touches[0] ? e.touches[0].clientY : (e as MouseEvent).clientY;
+      let pct = (clientY - rect.top) / rect.height;
       pct = Math.min(Math.max(pct, 0), 1);
       pitchHandle.style.top = pct * 91 + "%";
       const rate = 1.33 - pct * (1.33 - 0.55);
@@ -281,9 +283,15 @@ export function Turntable({ soundEnabled = true }: TurntableProps) {
       platter.style.animationDuration = BASE_SPIN_DURATION / rate + "s";
     };
 
+    const handlePitchMouseMove = (e: MouseEvent) => onPitchMouseMove(e);
+    const handlePitchTouchMove = (e: TouchEvent) => onPitchMouseMove(e);
+
     pitchHandle.addEventListener("mousedown", onPitchMouseDown);
+    pitchHandle.addEventListener("touchstart", onPitchMouseDown, { passive: false });
     window.addEventListener("mouseup", onPitchMouseUp);
-    window.addEventListener("mousemove", onPitchMouseMove);
+    window.addEventListener("touchend", onPitchMouseUp);
+    window.addEventListener("mousemove", handlePitchMouseMove);
+    window.addEventListener("touchmove", handlePitchTouchMove, { passive: false });
 
     return () => {
       platter.removeEventListener("mousedown", onDown);
@@ -303,8 +311,11 @@ export function Turntable({ soundEnabled = true }: TurntableProps) {
       platter.removeEventListener("touchstart", startHoverLoop);
 
       pitchHandle.removeEventListener("mousedown", onPitchMouseDown);
+      pitchHandle.removeEventListener("touchstart", onPitchMouseDown);
       window.removeEventListener("mouseup", onPitchMouseUp);
-      window.removeEventListener("mousemove", onPitchMouseMove);
+      window.removeEventListener("touchend", onPitchMouseUp);
+      window.removeEventListener("mousemove", handlePitchMouseMove);
+      window.removeEventListener("touchmove", handlePitchTouchMove);
 
       stopHoverLoop();
     };
