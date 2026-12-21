@@ -64,9 +64,11 @@ type Project = {
   summary: string;
   tags: string[];
   image: string;
-  url: string;
+  video?: string;
+  url?: string;
   tone: string;
   featured?: boolean;
+  status?: "Under Development";
 };
 
 const projects: Project[] = [
@@ -174,19 +176,86 @@ const projects: Project[] = [
     tone: "ink",
     featured: false,
   },
+  {
+    id: "PRJ-009",
+    title: "The Sleepstore",
+    category: "E-Commerce",
+    platform: "Shopify / Custom",
+    year: "2026",
+    summary: "A D2C sleep & ergonomic comfort storefront featuring an interactive pillow finder, guided product discovery, and fast checkout.",
+    tags: ["Shopify", "Sleep & Bedding", "E-Commerce"],
+    image: "/works/9.jpeg",
+    url: "https://thesleepstore.in/",
+    tone: "bone",
+    featured: true,
+  },
+  {
+    id: "PRJ-010",
+    title: "Table Company",
+    category: "E-Commerce",
+    platform: "Shopify / Custom",
+    year: "2026",
+    summary: "A luxury tableware & gifting storefront showcasing curated dinnerware, serveware, and bespoke personalized dining collections.",
+    tags: ["Shopify", "Luxury Tableware", "E-Commerce"],
+    image: "/works/10.jpeg",
+    url: "https://tablecompany.co/",
+    tone: "ink",
+    featured: true,
+  },
+  {
+    id: "PRJ-011",
+    title: "Klean Gypsy",
+    category: "E-Commerce",
+    platform: "Shopify / Custom",
+    year: "2026",
+    summary: "A playful pet care & lifestyle D2C storefront crafted for dog accessories, grooming essentials, and custom brand storytelling.",
+    tags: ["Shopify", "Pet Care", "E-Commerce"],
+    image: "/works/11.jpeg",
+    url: "https://kleangypsy.com/",
+    tone: "lime",
+    featured: true,
+  },
+  {
+    id: "PRJ-012",
+    title: "Ellore",
+    category: "Custom",
+    platform: "In Progress",
+    year: "2026",
+    summary: "A custom web experience currently under active development. Preview the build walkthrough in motion.",
+    tags: ["Under Development", "Custom Build", "2026"],
+    image: "",
+    video: "https://ik.imagekit.io/7nsyhy1fv/Screen%20Recording%202026-12-22%20004358.mp4",
+    tone: "ink",
+    featured: true,
+    status: "Under Development",
+  },
 ];
 
 const filters: { label: Category; count: string }[] = [
-  { label: "All", count: "08" },
+  { label: "All", count: "12" },
   { label: "Landing Pages", count: "01" },
   { label: "Business Websites", count: "02" },
-  { label: "E-Commerce", count: "03" },
+  { label: "E-Commerce", count: "06" },
   { label: "Portfolios", count: "01" },
-  { label: "Custom", count: "01" },
+  { label: "Custom", count: "02" },
 ];
 
 function ProjectVisual({ project }: { project: Project }) {
   const [imgError, setImgError] = useState(false);
+
+  if (project.video) {
+    return (
+      <video
+        src={project.video}
+        autoPlay
+        loop
+        muted
+        playsInline
+        preload="metadata"
+        className="project-image"
+      />
+    );
+  }
 
   if (!imgError && project.image) {
     return (
@@ -402,6 +471,20 @@ export default function WebsiteDevelopmentPage() {
   const [activeSection, setActiveSection] = useState("hero");
 
   useEffect(() => {
+    const hash = window.location.hash.replace("#", "");
+    if (hash) {
+      window.requestAnimationFrame(() => {
+        const target = document.getElementById(hash);
+        if (target) {
+          target.scrollIntoView({ behavior: "smooth" });
+        }
+      });
+    } else {
+      window.scrollTo(0, 0);
+    }
+  }, []);
+
+  useEffect(() => {
     const updateTime = () => {
       const now = new Date();
       setTime(
@@ -613,41 +696,67 @@ export default function WebsiteDevelopmentPage() {
             ))}
           </div>
           <div className="project-grid">
-            {filteredProjects.map((project, index) => (
-              <article className={`project-card project-card-${index % 4}`} key={project.id} onMouseEnter={() => playMechanicalSound(soundOn, 130)}>
-                <div className="project-meta mono"><span>ID: {project.id}</span><span>PLATFORM: {project.platform}</span><span>YEAR: {project.year}</span></div>
-                <a href={project.url} target="_blank" rel="noopener noreferrer" className="block relative group">
-                  <div className={`project-visual tone-${project.tone}`}>
-                    <ProjectVisual project={project} />
-                    <div className="scan-lines" />
+            {filteredProjects.map((project, index) => {
+              const visualContent = (
+                <div className={`project-visual tone-${project.tone}`}>
+                  {project.status && (
+                    <span className="mono absolute top-3 left-3 z-10 inline-flex items-center gap-1.5 bg-black/80 text-[var(--acid)] border border-[var(--acid)]/50 px-2.5 py-1 text-[10px] uppercase tracking-[0.12em] backdrop-blur-sm">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[var(--acid)] animate-pulse" />
+                      {project.status}
+                    </span>
+                  )}
+                  <ProjectVisual project={project} />
+                  <div className="scan-lines" />
+                </div>
+              );
+
+              return (
+                <article className={`project-card project-card-${index % 4}`} key={project.id} onMouseEnter={() => playMechanicalSound(soundOn, 130)}>
+                  <div className="project-meta mono"><span>ID: {project.id}</span><span>PLATFORM: {project.platform}</span><span>YEAR: {project.year}</span></div>
+                  {project.url ? (
+                    <a href={project.url} target="_blank" rel="noopener noreferrer" className="block relative group">
+                      {visualContent}
+                    </a>
+                  ) : (
+                    <div className="block relative group">{visualContent}</div>
+                  )}
+                  <div className="project-copy">
+                    <div>
+                      <span className="mono project-category">{project.category}</span>
+                      <h3>
+                        {project.url ? (
+                          <a href={project.url} target="_blank" rel="noopener noreferrer" className="hover:text-[var(--acid)] transition-colors">
+                            {project.title}
+                          </a>
+                        ) : (
+                          <span>{project.title}</span>
+                        )}
+                      </h3>
+                    </div>
+                    <p>{project.summary}</p>
                   </div>
-                </a>
-                <div className="project-copy">
-                  <div>
-                    <span className="mono project-category">{project.category}</span>
-                    <h3>
-                      <a href={project.url} target="_blank" rel="noopener noreferrer" className="hover:text-[var(--acid)] transition-colors">
-                        {project.title}
+                  <div className="project-footer">
+                    <span className="mono">{project.tags.join(" / ")}</span>
+                    {project.url ? (
+                      <a
+                        href={project.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`Visit ${project.title}`}
+                        className="project-link-btn"
+                        onClick={() => playMechanicalSound(soundOn, 350)}
+                      >
+                        <ArrowUpRight size={17} />
                       </a>
-                    </h3>
+                    ) : (
+                      <span className="mono text-[10px] uppercase tracking-wider px-2 py-1 border border-[var(--acid)]/40 text-[var(--acid)] bg-[var(--acid)]/10 whitespace-nowrap">
+                        {project.status || "IN PROGRESS"}
+                      </span>
+                    )}
                   </div>
-                  <p>{project.summary}</p>
-                </div>
-                <div className="project-footer">
-                  <span className="mono">{project.tags.join(" / ")}</span>
-                  <a
-                    href={project.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`Visit ${project.title}`}
-                    className="project-link-btn"
-                    onClick={() => playMechanicalSound(soundOn, 350)}
-                  >
-                    <ArrowUpRight size={17} />
-                  </a>
-                </div>
-              </article>
-            ))}
+                </article>
+              );
+            })}
           </div>
         </section>
 

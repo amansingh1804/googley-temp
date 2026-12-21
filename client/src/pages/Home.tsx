@@ -8,6 +8,7 @@ import {
   Check,
   ChevronDown,
   Copy,
+  Disc3,
   Menu,
   Minus,
   Plus,
@@ -21,6 +22,7 @@ import { FormEvent, useEffect, useMemo, useState } from "react";
 import { Link } from "wouter";
 import { FlipDiskMatrix } from "../components/FlipDiskMatrix";
 import { CarouselStacked } from "../components/CarouselStacked";
+import { StudioJukebox } from "../components/StudioJukebox";
 import { Turntable } from "../components/Turntable";
 
 type Category = "All" | "Landing Pages" | "Business Websites" | "E-Commerce" | "Portfolios" | "Custom";
@@ -34,9 +36,11 @@ type Project = {
   summary: string;
   tags: string[];
   image: string;
-  url: string;
+  video?: string;
+  url?: string;
   tone: string;
   featured?: boolean;
+  status?: "Under Development";
 };
 
 const projects: Project[] = [
@@ -51,7 +55,7 @@ const projects: Project[] = [
     image: "/works/1.jpeg",
     url: "https://whitestoryrk.com",
     tone: "bone",
-    featured: true,
+    featured: false,
   },
   {
     id: "PRJ-002",
@@ -77,7 +81,7 @@ const projects: Project[] = [
     image: "/works/3.jpeg",
     url: "https://ecocarry.co",
     tone: "lime",
-    featured: false,
+    featured: true,
   },
   {
     id: "PRJ-004",
@@ -103,7 +107,7 @@ const projects: Project[] = [
     image: "/works/5.jpeg",
     url: "https://myhousemart.shop",
     tone: "bone",
-    featured: false,
+    featured: true,
   },
   {
     id: "PRJ-006",
@@ -116,7 +120,7 @@ const projects: Project[] = [
     image: "/works/6.jpeg",
     url: "https://www.cartonlux.com.au/",
     tone: "ink",
-    featured: true,
+    featured: false,
   },
   {
     id: "PRJ-007",
@@ -144,14 +148,68 @@ const projects: Project[] = [
     tone: "ink",
     featured: false,
   },
+  {
+    id: "PRJ-009",
+    title: "The Sleepstore",
+    category: "E-Commerce",
+    platform: "Shopify / Custom",
+    year: "2026",
+    summary: "A D2C sleep & ergonomic comfort storefront featuring an interactive pillow finder, guided product discovery, and fast checkout.",
+    tags: ["Shopify", "Sleep & Bedding", "E-Commerce"],
+    image: "/works/9.jpeg",
+    url: "https://thesleepstore.in/",
+    tone: "bone",
+    featured: true,
+  },
+  {
+    id: "PRJ-010",
+    title: "Table Company",
+    category: "E-Commerce",
+    platform: "Shopify / Custom",
+    year: "2026",
+    summary: "A luxury tableware & gifting storefront showcasing curated dinnerware, serveware, and bespoke personalized dining collections.",
+    tags: ["Shopify", "Luxury Tableware", "E-Commerce"],
+    image: "/works/10.jpeg",
+    url: "https://tablecompany.co/",
+    tone: "ink",
+    featured: false,
+  },
+  {
+    id: "PRJ-011",
+    title: "Klean Gypsy",
+    category: "E-Commerce",
+    platform: "Shopify / Custom",
+    year: "2026",
+    summary: "A playful pet care & lifestyle D2C storefront crafted for dog accessories, grooming essentials, and custom brand storytelling.",
+    tags: ["Shopify", "Pet Care", "E-Commerce"],
+    image: "/works/11.jpeg",
+    url: "https://kleangypsy.com/",
+    tone: "lime",
+    featured: false,
+  },
+  {
+    id: "PRJ-012",
+    title: "Ellore",
+    category: "Custom",
+    platform: "In Progress",
+    year: "2026",
+    summary: "A custom web experience currently under active development. Preview the build walkthrough in motion.",
+    tags: ["Under Development", "Custom Build", "2026"],
+    image: "",
+    video: "https://ik.imagekit.io/7nsyhy1fv/Screen%20Recording%202026-12-22%20004358.mp4",
+    tone: "ink",
+    featured: true,
+    status: "Under Development",
+  },
 ];
 
 const filters: { label: Category; count: string }[] = [
-  { label: "All", count: "04" },
+  { label: "All", count: "06" },
   { label: "Landing Pages", count: "01" },
   { label: "Business Websites", count: "02" },
-  { label: "E-Commerce", count: "03" },
+  { label: "E-Commerce", count: "06" },
   { label: "Portfolios", count: "01" },
+  { label: "Custom", count: "02" },
 ];
 
 type ServiceItem = {
@@ -413,6 +471,19 @@ function playMechanicalSound(enabled: boolean, frequency = 160) {
 }
 
 function ProjectVisual({ project }: { project: Project }) {
+  if (project.video) {
+    return (
+      <video
+        src={project.video}
+        autoPlay
+        loop
+        muted
+        playsInline
+        preload="metadata"
+        className="project-image"
+      />
+    );
+  }
   if (project.image) {
     return <img src={project.image} alt={project.title} className="project-image" />;
   }
@@ -666,6 +737,29 @@ export default function Home() {
                 <span className="mono">GOOGLY.STUDIO<br />INDIA / WORLDWIDE</span>
               </div>
 
+              <div className="flex justify-center pt-4 pb-2">
+                <a
+                  href="#jukebox"
+                  className="googly-fm-btn mono text-[10px] font-bold uppercase tracking-[0.2em]"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    if (!soundOn) setSoundOn(true);
+                    playMechanicalSound(true, 340);
+                    window.dispatchEvent(new CustomEvent("googly:open-jukebox"));
+                    document.getElementById("jukebox")?.scrollIntoView({ behavior: "smooth" });
+                  }}
+                >
+                  <Disc3 size={14} className="animate-spin shrink-0" style={{ animationDuration: "4s" }} />
+                  <span>GOOGLY / FM</span>
+                  <span className="googly-fm-eq" aria-hidden="true">
+                    <span />
+                    <span />
+                    <span />
+                  </span>
+                  <ArrowUpRight size={13} className="shrink-0" />
+                </a>
+              </div>
+
               <div className="my-auto py-2 flex flex-col items-center text-center">
                 <span className="font-mono text-[9px] text-[var(--acid)] tracking-[0.25em] uppercase bg-[#111]/80 px-2 py-0.5 border border-[var(--acid)]/30 mb-1.5 inline-block">
                   [STUDIO SOUNDSYSTEM]
@@ -755,41 +849,80 @@ export default function Home() {
             ))}
           </div>
           <div className="project-grid">
-            {filteredProjects.map((project, index) => (
-              <article className={`project-card project-card-${index % 4}`} key={project.id} onMouseEnter={() => playMechanicalSound(soundOn, 130)}>
-                <div className="project-meta mono"><span>ID: {project.id}</span><span>PLATFORM: {project.platform}</span><span>YEAR: {project.year}</span></div>
-                <a href={project.url} target="_blank" rel="noopener noreferrer" className="block relative group">
-                  <div className={`project-visual tone-${project.tone}`}>
-                    <ProjectVisual project={project} />
-                    <div className="scan-lines" />
+            {filteredProjects.map((project, index) => {
+              const visualContent = (
+                <div className={`project-visual tone-${project.tone}`}>
+                  {project.status && (
+                    <span className="mono absolute top-3 left-3 z-10 inline-flex items-center gap-1.5 bg-black/80 text-[var(--acid)] border border-[var(--acid)]/50 px-2.5 py-1 text-[10px] uppercase tracking-[0.12em] backdrop-blur-sm">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[var(--acid)] animate-pulse" />
+                      {project.status}
+                    </span>
+                  )}
+                  <ProjectVisual project={project} />
+                  <div className="scan-lines" />
+                </div>
+              );
+
+              return (
+                <article className={`project-card project-card-${index % 4}`} key={project.id} onMouseEnter={() => playMechanicalSound(soundOn, 130)}>
+                  <div className="project-meta mono"><span>ID: {project.id}</span><span>PLATFORM: {project.platform}</span><span>YEAR: {project.year}</span></div>
+                  {project.url ? (
+                    <a href={project.url} target="_blank" rel="noopener noreferrer" className="block relative group">
+                      {visualContent}
+                    </a>
+                  ) : (
+                    <div className="block relative group">{visualContent}</div>
+                  )}
+                  <div className="project-copy">
+                    <div>
+                      <span className="mono project-category">{project.category}</span>
+                      <h3>
+                        {project.url ? (
+                          <a href={project.url} target="_blank" rel="noopener noreferrer" className="hover:text-[var(--acid)] transition-colors">
+                            {project.title}
+                          </a>
+                        ) : (
+                          <span>{project.title}</span>
+                        )}
+                      </h3>
+                    </div>
+                    <p>{project.summary}</p>
                   </div>
-                </a>
-                <div className="project-copy">
-                  <div>
-                    <span className="mono project-category">{project.category}</span>
-                    <h3>
-                      <a href={project.url} target="_blank" rel="noopener noreferrer" className="hover:text-[var(--acid)] transition-colors">
-                        {project.title}
+                  <div className="project-footer">
+                    <span className="mono">{project.tags.join(" / ")}</span>
+                    {project.url ? (
+                      <a
+                        href={project.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`Visit ${project.title}`}
+                        className="project-link-btn"
+                        onClick={() => playMechanicalSound(soundOn, 350)}
+                      >
+                        <ArrowUpRight size={17} />
                       </a>
-                    </h3>
+                    ) : (
+                      <span className="mono text-[10px] uppercase tracking-wider px-2 py-1 border border-[var(--acid)]/40 text-[var(--acid)] bg-[var(--acid)]/10 whitespace-nowrap">
+                        {project.status || "IN PROGRESS"}
+                      </span>
+                    )}
                   </div>
-                  <p>{project.summary}</p>
-                </div>
-                <div className="project-footer">
-                  <span className="mono">{project.tags.join(" / ")}</span>
-                  <a
-                    href={project.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`Visit ${project.title}`}
-                    className="project-link-btn"
-                    onClick={() => playMechanicalSound(soundOn, 350)}
-                  >
-                    <ArrowUpRight size={17} />
-                  </a>
-                </div>
-              </article>
-            ))}
+                </article>
+              );
+            })}
+          </div>
+
+          <div className="mt-10 flex items-center justify-between flex-wrap gap-4 border-t border-[var(--line)] pt-8">
+            <span className="mono text-xs text-[var(--muted)]">
+              SHOWING {String(filteredProjects.length).padStart(2, "0")} OF {String(projects.length).padStart(2, "0")} PROJECTS
+            </span>
+            <Link
+              href="/website-development-management#work"
+              className="arrow-link"
+              onClick={() => playMechanicalSound(soundOn, 280)}
+            >
+              View All Projects ({String(projects.length).padStart(2, "0")}) <ArrowUpRight size={19} />
+            </Link>
           </div>
 
           {/* Stacked Carousel for All Works */}
@@ -1373,6 +1506,9 @@ DESIGN READY: ${formData.designAvailability}`}
             )}
           </form>
         </section>
+
+        {/* 007 / STUDIO JUKEBOX MUSIC PLAYER */}
+        <StudioJukebox soundEnabled={soundOn} isLight={isLight} />
       </main>
 
       <footer className="footer section-grid">

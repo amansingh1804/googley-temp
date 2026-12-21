@@ -97,6 +97,55 @@ const slides: CoverflowSlide[] = [
       { label: "Category", value: "Luxury Jewelry" },
       { label: "Year", value: "2024" }
     ]
+  },
+  {
+    title: "The Sleepstore",
+    subtitle: "A D2C sleep & ergonomic comfort storefront featuring an interactive pillow finder, guided product discovery, and fast checkout.",
+    src: "/works/9.jpeg",
+    alt: "The Sleepstore",
+    url: "https://thesleepstore.in/",
+    meta: [
+      { label: "Platform", value: "Shopify" },
+      { label: "Category", value: "Sleep & Bedding D2C" },
+      { label: "Year", value: "2026" }
+    ]
+  },
+  {
+    title: "Table Company",
+    subtitle: "A luxury tableware & gifting storefront showcasing curated dinnerware, serveware, and bespoke personalized dining collections.",
+    src: "/works/10.jpeg",
+    alt: "Table Company",
+    url: "https://tablecompany.co/",
+    meta: [
+      { label: "Platform", value: "Shopify" },
+      { label: "Category", value: "Luxury Tableware" },
+      { label: "Year", value: "2026" }
+    ]
+  },
+  {
+    title: "Klean Gypsy",
+    subtitle: "A playful pet care & lifestyle D2C storefront crafted for dog accessories, grooming essentials, and custom brand storytelling.",
+    src: "/works/11.jpeg",
+    alt: "Klean Gypsy",
+    url: "https://kleangypsy.com/",
+    meta: [
+      { label: "Platform", value: "Shopify" },
+      { label: "Category", value: "Pet Care D2C" },
+      { label: "Year", value: "2026" }
+    ]
+  },
+  {
+    title: "Ellore",
+    subtitle: "A custom web experience currently under active development. Preview the build walkthrough in motion.",
+    src: "",
+    video: "https://ik.imagekit.io/7nsyhy1fv/Screen%20Recording%202026-12-22%20004358.mp4",
+    alt: "Ellore preview video",
+    status: "Under Development",
+    meta: [
+      { label: "Status", value: "Under Development" },
+      { label: "Category", value: "Custom Build" },
+      { label: "Year", value: "2026" }
+    ]
   }
 ];
 

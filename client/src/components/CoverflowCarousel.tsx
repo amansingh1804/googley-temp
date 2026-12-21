@@ -10,10 +10,12 @@ const useIsoLayoutEffect =
 
 export interface CoverflowSlide {
   src: string;
+  video?: string;
   alt: string;
   title?: string;
   subtitle?: string;
   url?: string;
+  status?: string;
   meta?: { label: string; value: string }[];
 }
 
@@ -306,12 +308,30 @@ export function CoverflowCarousel({
                   }
                 }}
               >
-                <img
-                  src={slide.src}
-                  alt={slide.alt}
-                  draggable={false}
-                  className="h-full w-full select-none object-cover transition-transform duration-500 group-hover:scale-105"
-                />
+                {slide.video ? (
+                  <video
+                    src={slide.video}
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
+                    preload="metadata"
+                    className="h-full w-full select-none object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                ) : (
+                  <img
+                    src={slide.src}
+                    alt={slide.alt}
+                    draggable={false}
+                    className="h-full w-full select-none object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                )}
+                {slide.status && (
+                  <span className="absolute top-3 left-3 z-10 inline-flex items-center gap-1.5 bg-black/80 text-[var(--acid)] border border-[var(--acid)]/50 px-2.5 py-1 text-[10px] font-mono uppercase tracking-[0.12em] backdrop-blur-md">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[var(--acid)] animate-pulse" />
+                    {slide.status}
+                  </span>
+                )}
                 {slide.url && (
                   <div className="absolute top-3 right-3 bg-black/60 backdrop-blur-md text-[var(--acid)] p-2 rounded-full opacity-0 group-hover:opacity-100 transition-opacity">
                     <ExternalLink size={14} />
@@ -357,7 +377,7 @@ export function CoverflowCarousel({
               {active.subtitle}
             </p>
           )}
-          {active.url && (
+          {active.url ? (
             <a
               href={active.url}
               target="_blank"
@@ -366,7 +386,11 @@ export function CoverflowCarousel({
             >
               VISIT LIVE SITE <ExternalLink size={12} />
             </a>
-          )}
+          ) : active.status ? (
+            <span className="mt-3 inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-[0.14em] px-2.5 py-1 border border-[var(--acid)]/40 text-[var(--acid)] bg-[var(--acid)]/10">
+              {active.status}
+            </span>
+          ) : null}
           {active.meta && active.meta.length > 0 && (
             <dl className="mt-6 w-full max-w-[280px] text-[11px] font-mono border-t border-[var(--line)] pt-3">
               {active.meta.map((row) => (

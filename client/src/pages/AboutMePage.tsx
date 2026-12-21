@@ -592,8 +592,8 @@ export default function AboutMePage() {
               {/* Education */}
               <div className="bg-[var(--surface)] border border-[var(--line)] rounded-md p-5 md:p-6 space-y-4 hover:border-[var(--acid)] transition-colors">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-10 h-10 bg-[var(--acid)] rounded-md flex items-center justify-center">
-                    <GraduationCap size={20} className="text-black" />
+                  <div className="w-10 h-10 flex items-center justify-center">
+                    <GraduationCap size={24} className="text-[var(--acid)]" />
                   </div>
                   <div>
                     <h3 className="text-lg font-sans font-medium text-[var(--ink)] leading-tight">Bachelor of Engineering</h3>
@@ -611,8 +611,8 @@ export default function AboutMePage() {
               {/* Leadership */}
               <div className="bg-[var(--surface)] border border-[var(--line)] rounded-md p-5 md:p-6 space-y-4 hover:border-[var(--acid)] transition-colors">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-10 h-10 bg-[var(--acid)] rounded-md flex items-center justify-center">
-                    <Trophy size={20} className="text-black" />
+                  <div className="w-10 h-10 flex items-center justify-center">
+                    <Trophy size={24} className="text-[var(--acid)]" />
                   </div>
                   <div>
                     <h3 className="text-lg font-sans font-medium text-[var(--ink)] leading-tight">Math Club Lead</h3>

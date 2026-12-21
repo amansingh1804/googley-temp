@@ -14,6 +14,24 @@ export function Turntable({ soundEnabled = true }: TurntableProps) {
   const pitchTrackRef = useRef<HTMLDivElement>(null);
 
   const [isPlaying, setIsPlaying] = useState(false);
+  const [autoplayBlocked, setAutoplayBlocked] = useState(false);
+  const soundEnabledRef = useRef(soundEnabled);
+  const playingRef = useRef(false);
+  const autoplayBlockedRef = useRef(false);
+
+  useEffect(() => {
+    soundEnabledRef.current = soundEnabled;
+    const track = audioRef.current;
+    if (!track) return;
+    if (!soundEnabled) {
+      track.pause();
+    } else if (playingRef.current) {
+      track.play().then(() => {
+        autoplayBlockedRef.current = false;
+        setAutoplayBlocked(false);
+      }).catch(() => {});
+    }
+  }, [soundEnabled]);
 
   useEffect(() => {
     const platter = platterRef.current;
@@ -56,7 +74,7 @@ export function Turntable({ soundEnabled = true }: TurntableProps) {
     }
 
     function startHoverLoop() {
-      if (!soundEnabled) return;
+      if (!soundEnabledRef.current) return;
       try {
         const c = getCtx();
         if (hoverNodes) return;
@@ -149,7 +167,7 @@ export function Turntable({ soundEnabled = true }: TurntableProps) {
     }
 
     function scratchBlip(rate: number) {
-      if (!soundEnabled) return;
+      if (!soundEnabledRef.current) return;
       try {
         const c = getCtx();
         const osc = c.createOscillator();
@@ -211,12 +229,69 @@ export function Turntable({ soundEnabled = true }: TurntableProps) {
       platter?.classList.remove("dragging");
       if (needleDown) {
         platter?.classList.add("spin");
-        if (playing && soundEnabled) track?.play().catch(() => {});
+        if (playing && soundEnabledRef.current) tryPlayTrack();
       }
     }
 
+    function clearUnlockListeners() {
+      window.removeEventListener("pointerdown", unlockAudio, true);
+      window.removeEventListener("click", unlockAudio, true);
+      window.removeEventListener("touchend", unlockAudio, true);
+      window.removeEventListener("keydown", unlockAudio, true);
+    }
+
+    function tryPlayTrack() {
+      if (!track || !soundEnabledRef.current) return;
+      if (!track.paused) {
+        autoplayBlockedRef.current = false;
+        setAutoplayBlocked(false);
+        clearUnlockListeners();
+        return;
+      }
+      window.dispatchEvent(new CustomEvent("googly:audio-play", { detail: "turntable" }));
+      track.play()
+        .then(() => {
+          autoplayBlockedRef.current = false;
+          setAutoplayBlocked(false);
+          clearUnlockListeners();
+        })
+        .catch(() => {
+          if (playing && soundEnabledRef.current) {
+            autoplayBlockedRef.current = true;
+            setAutoplayBlocked(true);
+            window.addEventListener("pointerdown", unlockAudio, { capture: true });
+            window.addEventListener("click", unlockAudio, { capture: true });
+            window.addEventListener("touchend", unlockAudio, { capture: true });
+            window.addEventListener("keydown", unlockAudio, { capture: true });
+          }
+        });
+    }
+
+    function unlockAudio(e: Event) {
+      if (!playing || !soundEnabledRef.current) {
+        clearUnlockListeners();
+        return;
+      }
+      const target = e.target as Element | null;
+      if (
+        target &&
+        (startStop?.contains(target) ||
+          tonearmGroup?.contains(target) ||
+          target.closest(".googly-fm-btn, #jukebox"))
+      ) {
+        return;
+      }
+      tryPlayTrack();
+    }
+
     function togglePlay() {
+      if (playing && autoplayBlockedRef.current && soundEnabledRef.current) {
+        tryPlayTrack();
+        return;
+      }
+
       playing = !playing;
+      playingRef.current = playing;
       setIsPlaying(playing);
       startStop?.classList.toggle("on", playing);
       tonearmGroup?.classList.toggle("playing", playing);
@@ -225,6 +300,9 @@ export function Turntable({ soundEnabled = true }: TurntableProps) {
         needleDown = false;
       } else {
         needleDown = false;
+        autoplayBlockedRef.current = false;
+        setAutoplayBlocked(false);
+        clearUnlockListeners();
         platter?.classList.remove("spin");
         track?.pause();
       }
@@ -236,10 +314,42 @@ export function Turntable({ soundEnabled = true }: TurntableProps) {
         needleDown = true;
         if (!dragging) {
           platter?.classList.add("spin");
-          if (soundEnabled) track?.play().catch(() => {});
+          if (soundEnabledRef.current) tryPlayTrack();
         }
       }
     };
+
+    const onOtherPlayerStart = (e: Event) => {
+      const detail = (e as CustomEvent<string>).detail;
+      if (detail && detail !== "turntable" && playing) {
+        playing = false;
+        playingRef.current = false;
+        needleDown = false;
+        autoplayBlockedRef.current = false;
+        setIsPlaying(false);
+        setAutoplayBlocked(false);
+        clearUnlockListeners();
+        startStop.classList.remove("on");
+        tonearmGroup.classList.remove("playing");
+        platter.classList.remove("spin");
+        track.pause();
+      }
+    };
+    window.addEventListener("googly:audio-play", onOtherPlayerStart);
+
+    // Auto-start playback when the page opens
+    playing = true;
+    playingRef.current = true;
+    needleDown = true;
+    setIsPlaying(true);
+    startStop.classList.add("on");
+    platter.classList.add("spin");
+    const armRaf = requestAnimationFrame(() => {
+      tonearmGroup.classList.add("playing");
+    });
+    if (soundEnabledRef.current) {
+      tryPlayTrack();
+    }
 
     // Attach listeners
     platter.addEventListener("mousedown", onDown);
@@ -294,6 +404,10 @@ export function Turntable({ soundEnabled = true }: TurntableProps) {
     window.addEventListener("touchmove", handlePitchTouchMove, { passive: false });
 
     return () => {
+      window.removeEventListener("googly:audio-play", onOtherPlayerStart);
+      cancelAnimationFrame(armRaf);
+      clearUnlockListeners();
+      track.pause();
       platter.removeEventListener("mousedown", onDown);
       window.removeEventListener("mousemove", handleWindowMouseMove);
       window.removeEventListener("mouseup", handleWindowMouseUp);
@@ -319,7 +433,7 @@ export function Turntable({ soundEnabled = true }: TurntableProps) {
 
       stopHoverLoop();
     };
-  }, [soundEnabled]);
+  }, []);
 
   return (
     <div ref={containerRef} className="turntable-wrapper w-full max-w-[340px] my-auto self-center">
@@ -659,10 +773,14 @@ export function Turntable({ soundEnabled = true }: TurntableProps) {
           <div className="tt-light-strip" />
           <div className="tt-h-strip" />
         </div>
-        <audio ref={audioRef} src="/jarvis_ringtone.mp3" preload="auto" />
+        <audio ref={audioRef} src="/back-in-black.m4a" autoPlay preload="auto" loop />
       </div>
       <div className="text-center font-mono text-[10px] tracking-[0.2em] uppercase text-[var(--muted)] mt-2">
-        {isPlaying ? "PLAYING / SOUNDSYSTEM ENGAGED" : "CLICK ARM OR START BUTTON TO PLAY SOUNDTRACK"}
+        {isPlaying
+          ? autoplayBlocked
+            ? "CLICK ANYWHERE TO ENABLE SOUNDTRACK"
+            : "PLAYING / BACK IN BLACK"
+          : "CLICK ARM OR START BUTTON TO PLAY SOUNDTRACK"}
       </div>
     </div>
   );
