@@ -499,6 +499,8 @@ export default function Home() {
   const [activeSection, setActiveSection] = useState("001");
   const [copied, setCopied] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [entered, setEntered] = useState(false);
+  const [entryDismissed, setEntryDismissed] = useState(false);
 
   // Expanded multi-step form state
   const [formStep, setFormStep] = useState(1);
@@ -607,6 +609,30 @@ export default function Home() {
     setIsLight((value) => !value);
   };
 
+  useEffect(() => {
+    if (entered) {
+      document.body.style.overflow = "";
+      return;
+    }
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [entered]);
+
+  const enterStudio = (withSound: boolean) => {
+    if (entered) return;
+    if (withSound) {
+      setSoundOn(true);
+      playMechanicalSound(true, 340);
+      window.dispatchEvent(new CustomEvent("googly:enter-studio"));
+    } else {
+      setSoundOn(false);
+    }
+    setEntered(true);
+    window.setTimeout(() => setEntryDismissed(true), 450);
+  };
+
   const copyEmail = async () => {
     playMechanicalSound(soundOn, 320);
     try {
@@ -667,6 +693,79 @@ export default function Home() {
 
   return (
     <div className={`googly-shell relative ${isLight ? "light-mode" : "dark-mode dark"}`}>
+      {!entryDismissed && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Enter Googly Studio"
+          className={`fixed inset-0 z-[100] flex flex-col justify-between bg-[var(--ground)]/95 backdrop-blur-md p-6 md:p-10 transition-opacity duration-500 ${
+            entered ? "opacity-0 pointer-events-none" : "opacity-100"
+          }`}
+        >
+          <div className="index-grid opacity-30 pointer-events-none" />
+          <div className="scan-lines pointer-events-none" />
+
+          <div className="relative z-10 flex items-center justify-between mono text-[10px] tracking-[0.2em] uppercase text-[var(--muted)] border-b border-[var(--line)] pb-4">
+            <span className="inline-flex items-center gap-2 text-[var(--ink)]">
+              <span className="w-2 h-2 rounded-full bg-[var(--acid)] animate-pulse" />
+              G/000 // AUDIO INITIALIZATION
+            </span>
+            <span className="hidden sm:inline">SOUNDTRACK: AC/DC — BACK IN BLACK</span>
+          </div>
+
+          <div className="relative z-10 my-auto mx-auto max-w-xl w-full text-center flex flex-col items-center gap-6">
+            <div className="inline-flex items-center gap-3">
+              <img src="/googley-reticle-logo_fe8804fe.png" alt="" className="w-8 h-8" />
+              <span className="text-xl font-semibold tracking-tight text-[var(--ink)]">
+                GOOGLY<sup>®</sup>
+              </span>
+            </div>
+
+            <div className="space-y-3">
+              <span className="mono text-[10px] uppercase tracking-[0.24em] text-[var(--acid)] block">
+                [WEBSITE DEV &amp; CRO STUDIO]
+              </span>
+              <h2 className="text-4xl sm:text-5xl md:text-6xl font-medium tracking-tight leading-[0.95] text-[var(--ink)]">
+                Turn the Deck <em>On.</em>
+              </h2>
+              <p className="text-sm text-[var(--muted)] max-w-md mx-auto">
+                Enter the studio with calibrated soundscape playback and interactive builds.
+              </p>
+            </div>
+
+            <div className="flex flex-col items-center gap-4 pt-2">
+              <button
+                type="button"
+                autoFocus
+                onClick={() => enterStudio(true)}
+                className="googly-fm-btn mono text-xs font-bold uppercase tracking-[0.2em] px-7 py-4"
+              >
+                <Disc3 size={16} className="animate-spin shrink-0" style={{ animationDuration: "3.6s" }} />
+                <span>ENTER STUDIO</span>
+                <span className="googly-fm-eq" aria-hidden="true">
+                  <span />
+                  <span />
+                  <span />
+                </span>
+                <ArrowUpRight size={15} className="shrink-0" />
+              </button>
+
+              <button
+                type="button"
+                onClick={() => enterStudio(false)}
+                className="mono text-[10px] uppercase tracking-[0.18em] text-[var(--muted)] hover:text-[var(--ink)] transition-colors cursor-pointer underline underline-offset-4"
+              >
+                Enter without audio
+              </button>
+            </div>
+          </div>
+
+          <div className="relative z-10 flex items-center justify-between mono text-[10px] tracking-[0.16em] uppercase text-[var(--muted)] border-t border-[var(--line)] pt-4">
+            <span>INDIA / WORLDWIDE</span>
+            <span>CLICK TO INITIALIZE EXPERIENCE</span>
+          </div>
+        </div>
+      )}
       <div className="utility-rail">
         <span>G/{activeSection.toUpperCase()}</span>
         <span>WEBSITE DEV &amp; CRO STUDIO</span>
@@ -767,7 +866,7 @@ export default function Home() {
                 <h3 className="font-sans text-xs md:text-sm font-medium text-[var(--ink)] tracking-tight max-w-[280px] leading-snug mb-2">
                   Immerse in the Soundscape as You Explore Our Craft.
                 </h3>
-                <Turntable soundEnabled={soundOn} />
+                <Turntable soundEnabled={soundOn} waitForEntry={!entered} />
               </div>
 
               <div className="hero-counter mono">

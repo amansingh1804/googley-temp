@@ -2,9 +2,10 @@ import React, { useEffect, useRef, useState } from "react";
 
 interface TurntableProps {
   soundEnabled?: boolean;
+  waitForEntry?: boolean;
 }
 
-export function Turntable({ soundEnabled = true }: TurntableProps) {
+export function Turntable({ soundEnabled = true, waitForEntry = false }: TurntableProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const platterRef = useRef<HTMLDivElement>(null);
   const tonearmGroupRef = useRef<SVGGElement>(null);
@@ -337,18 +338,30 @@ export function Turntable({ soundEnabled = true }: TurntableProps) {
     };
     window.addEventListener("googly:audio-play", onOtherPlayerStart);
 
-    // Auto-start playback when the page opens
-    playing = true;
-    playingRef.current = true;
-    needleDown = true;
-    setIsPlaying(true);
-    startStop.classList.add("on");
-    platter.classList.add("spin");
-    const armRaf = requestAnimationFrame(() => {
-      tonearmGroup.classList.add("playing");
-    });
-    if (soundEnabledRef.current) {
-      tryPlayTrack();
+    let armRaf = 0;
+    const engageAndPlay = () => {
+      playing = true;
+      playingRef.current = true;
+      needleDown = true;
+      setIsPlaying(true);
+      startStop.classList.add("on");
+      platter.classList.add("spin");
+      armRaf = requestAnimationFrame(() => {
+        tonearmGroup.classList.add("playing");
+      });
+      if (soundEnabledRef.current) {
+        tryPlayTrack();
+      }
+    };
+
+    const onEnterStudio = () => {
+      soundEnabledRef.current = true;
+      engageAndPlay();
+    };
+    window.addEventListener("googly:enter-studio", onEnterStudio);
+
+    if (!waitForEntry) {
+      engageAndPlay();
     }
 
     // Attach listeners
@@ -404,6 +417,7 @@ export function Turntable({ soundEnabled = true }: TurntableProps) {
     window.addEventListener("touchmove", handlePitchTouchMove, { passive: false });
 
     return () => {
+      window.removeEventListener("googly:enter-studio", onEnterStudio);
       window.removeEventListener("googly:audio-play", onOtherPlayerStart);
       cancelAnimationFrame(armRaf);
       clearUnlockListeners();
@@ -773,7 +787,7 @@ export function Turntable({ soundEnabled = true }: TurntableProps) {
           <div className="tt-light-strip" />
           <div className="tt-h-strip" />
         </div>
-        <audio ref={audioRef} src="/back-in-black.m4a" autoPlay preload="auto" loop />
+        <audio ref={audioRef} src="/back-in-black.m4a" preload="auto" loop />
       </div>
       <div className="text-center font-mono text-[10px] tracking-[0.2em] uppercase text-[var(--muted)] mt-2">
         {isPlaying
