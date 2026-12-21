@@ -698,34 +698,39 @@ export default function Home() {
           role="dialog"
           aria-modal="true"
           aria-label="Enter Googly Studio"
-          className={`fixed inset-0 z-[100] flex flex-col justify-between bg-[var(--ground)]/95 backdrop-blur-md p-6 md:p-10 transition-opacity duration-500 ${
+          className={`fixed inset-0 z-[100] flex flex-col justify-between bg-[var(--ground)]/95 backdrop-blur-md p-6 md:p-10 transition-opacity duration-500 shadow-[inset_0_0_140px_rgba(182,246,74,0.18)] ${
             entered ? "opacity-0 pointer-events-none" : "opacity-100"
           }`}
+          style={{
+            backgroundImage: [
+              "radial-gradient(circle at 50% 50%, rgba(182, 246, 74, 0.14) 0%, transparent 55%)",
+              "radial-gradient(circle at 12% 18%, rgba(182, 246, 74, 0.16) 0%, transparent 38%)",
+              "radial-gradient(circle at 88% 18%, rgba(182, 246, 74, 0.14) 0%, transparent 38%)",
+              "radial-gradient(circle at 15% 85%, rgba(182, 246, 74, 0.14) 0%, transparent 40%)",
+              "radial-gradient(circle at 85% 85%, rgba(182, 246, 74, 0.16) 0%, transparent 40%)",
+            ].join(", "),
+          }}
         >
-          <div className="index-grid opacity-30 pointer-events-none" />
-          <div className="scan-lines pointer-events-none" />
+          <div className="scan-lines pointer-events-none opacity-40" />
 
-          <div className="relative z-10 flex items-center justify-between mono text-[10px] tracking-[0.2em] uppercase text-[var(--muted)] border-b border-[var(--line)] pb-4">
-            <span className="inline-flex items-center gap-2 text-[var(--ink)]">
-              <span className="w-2 h-2 rounded-full bg-[var(--acid)] animate-pulse" />
+          <div className="relative z-10 flex items-center justify-between mono text-[10px] tracking-[0.2em] uppercase text-[var(--muted)] border-b border-[var(--acid)]/25 pb-4">
+            <span className="inline-flex items-center gap-2 text-[var(--ink)] drop-shadow-[0_0_10px_rgba(182,246,74,0.35)]">
+              <span className="w-2 h-2 rounded-full bg-[var(--acid)] animate-pulse shadow-[0_0_12px_rgba(182,246,74,0.9)]" />
               G/000 // AUDIO INITIALIZATION
             </span>
             <span className="hidden sm:inline">SOUNDTRACK: AC/DC — BACK IN BLACK</span>
           </div>
 
           <div className="relative z-10 my-auto mx-auto max-w-xl w-full text-center flex flex-col items-center gap-6">
-            <div className="inline-flex items-center gap-3">
-              <img src="/googley-reticle-logo_fe8804fe.png" alt="" className="w-8 h-8" />
-              <span className="text-xl font-semibold tracking-tight text-[var(--ink)]">
-                GOOGLY<sup>®</sup>
-              </span>
-            </div>
+            <span className="text-xl font-semibold tracking-tight text-[var(--ink)] drop-shadow-[0_0_18px_rgba(182,246,74,0.35)]">
+              GOOGLY<sup>®</sup>
+            </span>
 
             <div className="space-y-3">
-              <span className="mono text-[10px] uppercase tracking-[0.24em] text-[var(--acid)] block">
+              <span className="mono text-[10px] uppercase tracking-[0.24em] text-[var(--acid)] block drop-shadow-[0_0_12px_rgba(182,246,74,0.5)]">
                 [WEBSITE DEV &amp; CRO STUDIO]
               </span>
-              <h2 className="text-4xl sm:text-5xl md:text-6xl font-medium tracking-tight leading-[0.95] text-[var(--ink)]">
+              <h2 className="text-4xl sm:text-5xl md:text-6xl font-medium tracking-tight leading-[0.95] text-[var(--ink)] drop-shadow-[0_0_28px_rgba(182,246,74,0.22)]">
                 Turn the Deck <em>On.</em>
               </h2>
               <p className="text-sm text-[var(--muted)] max-w-md mx-auto">
@@ -760,7 +765,7 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="relative z-10 flex items-center justify-between mono text-[10px] tracking-[0.16em] uppercase text-[var(--muted)] border-t border-[var(--line)] pt-4">
+          <div className="relative z-10 flex items-center justify-between mono text-[10px] tracking-[0.16em] uppercase text-[var(--muted)] border-t border-[var(--acid)]/25 pt-4">
             <span>INDIA / WORLDWIDE</span>
             <span>CLICK TO INITIALIZE EXPERIENCE</span>
           </div>
